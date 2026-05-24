@@ -1,0 +1,906 @@
+---
+/**
+ * 首页
+ * 塔罗牌学习平台 - 主页
+ * 
+ * @author Tarot Learning Platform
+ * @date 2024-01-01
+ */
+
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="首页">
+  <!-- 英雄区域 -->
+  <section class="hero">
+    <div class="hero-container">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="hero-badge-icon">✦</span>
+          <span>零基础入门</span>
+        </div>
+        
+        <h1 class="hero-title">
+          探索塔罗牌的
+          <span class="hero-title-highlight">神秘世界</span>
+        </h1>
+        
+        <p class="hero-description">
+          从零基础到独立解读，通过33节精心设计的课程，开启你的塔罗牌学习之旅。
+          用故事理解牌义，用实践掌握技巧，用智慧探索内心。
+        </p>
+        
+        <div class="hero-actions">
+          <a href="/courses" class="btn btn-primary btn-lg">
+            <span>开始学习</span>
+            <span>→</span>
+          </a>
+          <a href="/cards" class="btn btn-secondary btn-lg">
+            <span>浏览卡牌</span>
+          </a>
+        </div>
+        
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <span class="hero-stat-number">33</span>
+            <span class="hero-stat-label">节课程</span>
+          </div>
+          <div class="hero-stat-divider"></div>
+          <div class="hero-stat">
+            <span class="hero-stat-number">78</span>
+            <span class="hero-stat-label">张卡牌</span>
+          </div>
+          <div class="hero-stat-divider"></div>
+          <div class="hero-stat">
+            <span class="hero-stat-number">7</span>
+            <span class="hero-stat-label">个模块</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="hero-visual">
+        <div class="hero-card-stack">
+          <div class="hero-card hero-card-1">
+            <div class="hero-card-inner">
+              <div class="hero-card-symbol">✦</div>
+              <div class="hero-card-name">愚者</div>
+            </div>
+          </div>
+          <div class="hero-card hero-card-2">
+            <div class="hero-card-inner">
+              <div class="hero-card-symbol">☽</div>
+              <div class="hero-card-name">女祭司</div>
+            </div>
+          </div>
+          <div class="hero-card hero-card-3">
+            <div class="hero-card-inner">
+              <div class="hero-card-symbol">☉</div>
+              <div class="hero-card-name">太阳</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- 功能特色 -->
+  <section class="features">
+    <div class="features-container">
+      <div class="section-header">
+        <h2 class="section-title">学习特色</h2>
+        <p class="section-description">
+          我们采用独特的故事化教学方法，让塔罗牌学习变得简单而有趣
+        </p>
+      </div>
+      
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">📖</div>
+          <h3 class="feature-title">故事化教学</h3>
+          <p class="feature-description">
+            通过生动的故事理解牌义，告别死记硬背，让每张牌都有生命
+          </p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">🎯</div>
+          <h3 class="feature-title">渐进式学习</h3>
+          <p class="feature-description">
+            从基础到进阶，循序渐进地掌握塔罗牌的奥秘
+          </p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">🃏</div>
+          <h3 class="feature-title">互动练习</h3>
+          <p class="feature-description">
+            每日抽牌、解牌练习，在实践中提升解读能力
+          </p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">📊</div>
+          <h3 class="feature-title">进度追踪</h3>
+          <p class="feature-description">
+            记录学习轨迹，见证自己的成长与进步
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- 课程预览 -->
+  <section class="courses-preview">
+    <div class="courses-container">
+      <div class="section-header">
+        <h2 class="section-title">课程体系</h2>
+        <p class="section-description">
+          7个模块，33节课程，从零基础到独立解读
+        </p>
+      </div>
+      
+      <div class="modules-grid">
+        <div class="module-card">
+          <div class="module-number">0</div>
+          <h3 class="module-title">欢迎与基础</h3>
+          <p class="module-description">了解塔罗牌的世界，开始你的学习之旅</p>
+          <div class="module-lessons">3节课</div>
+        </div>
+        
+        <div class="module-card">
+          <div class="module-number">1</div>
+          <h3 class="module-title">大阿尔卡纳</h3>
+          <p class="module-description">探索22张大阿尔卡纳牌的深层含义</p>
+          <div class="module-lessons">5节课</div>
+        </div>
+        
+        <div class="module-card">
+          <div class="module-number">2</div>
+          <h3 class="module-title">小阿尔卡纳 - 花色</h3>
+          <p class="module-description">了解四元素与花色的象征意义</p>
+          <div class="module-lessons">5节课</div>
+        </div>
+        
+        <div class="module-card">
+          <div class="module-number">3</div>
+          <h3 class="module-title">小阿尔卡纳 - 数字与宫廷牌</h3>
+          <p class="module-description">掌握数字牌和宫廷牌的解读方法</p>
+          <div class="module-lessons">7节课</div>
+        </div>
+        
+        <div class="module-card">
+          <div class="module-number">4</div>
+          <h3 class="module-title">组合与语境</h3>
+          <p class="module-description">学习牌的组合与语境解读技巧</p>
+          <div class="module-lessons">4节课</div>
+        </div>
+        
+        <div class="module-card">
+          <div class="module-number">5</div>
+          <h3 class="module-title">牌阵与解牌</h3>
+          <p class="module-description">掌握常用牌阵和解牌方法</p>
+          <div class="module-lessons">5节课</div>
+        </div>
+        
+        <div class="module-card">
+          <div class="module-number">6</div>
+          <h3 class="module-title">发展你的实践</h3>
+          <p class="module-description">建立个人塔罗牌实践，持续成长</p>
+          <div class="module-lessons">4节课</div>
+        </div>
+      </div>
+      
+      <div class="courses-cta">
+        <a href="/courses" class="btn btn-primary btn-lg">
+          <span>查看所有课程</span>
+          <span>→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+  
+  <!-- 每日抽牌 -->
+  <section class="daily-draw">
+    <div class="daily-container">
+      <div class="daily-content">
+        <h2 class="section-title">每日抽牌</h2>
+        <p class="section-description">
+          每天抽取一张牌，反思当下，洞察内心。让塔罗牌成为你每日的智慧指南。
+        </p>
+        <a href="/daily" class="btn btn-primary">
+          <span>开始抽牌</span>
+          <span>→</span>
+        </a>
+      </div>
+      
+      <div class="daily-visual">
+        <div class="daily-card">
+          <div class="daily-card-inner">
+            <div class="daily-card-symbol">✦</div>
+            <div class="daily-card-text">今日指引</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- 学习社区 -->
+  <section class="community">
+    <div class="community-container">
+      <div class="section-header">
+        <h2 class="section-title">学习社区</h2>
+        <p class="section-description">
+          与志同道合的学习者一起探索塔罗牌的奥秘
+        </p>
+      </div>
+      
+      <div class="community-stats">
+        <div class="community-stat">
+          <div class="community-stat-icon">👥</div>
+          <div class="community-stat-number">1,000+</div>
+          <div class="community-stat-label">学习者</div>
+        </div>
+        
+        <div class="community-stat">
+          <div class="community-stat-icon">📚</div>
+          <div class="community-stat-number">10,000+</div>
+          <div class="community-stat-label">课程完成</div>
+        </div>
+        
+        <div class="community-stat">
+          <div class="community-stat-icon">🃏</div>
+          <div class="community-stat-number">50,000+</div>
+          <div class="community-stat-label">抽牌次数</div>
+        </div>
+        
+        <div class="community-stat">
+          <div class="community-stat-icon">⭐</div>
+          <div class="community-stat-number">4.9</div>
+          <div class="community-stat-label">用户评分</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- CTA 区域 -->
+  <section class="cta">
+    <div class="cta-container">
+      <h2 class="cta-title">准备好开始你的塔罗牌学习之旅了吗？</h2>
+      <p class="cta-description">
+        立即注册，开启你的塔罗牌学习之旅。完全免费，无需任何基础。
+      </p>
+      <div class="cta-actions">
+        <a href="/auth/register" class="btn btn-primary btn-xl">
+          <span>免费注册</span>
+          <span>→</span>
+        </a>
+        <a href="/courses" class="btn btn-secondary btn-xl">
+          <span>浏览课程</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  /* 英雄区域 */
+  .hero {
+    padding: var(--space-20) 0;
+    background: var(--gradient-radial);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at 30% 50%, rgba(212, 175, 55, 0.1) 0%, transparent 50%);
+    pointer-events: none;
+  }
+  
+  .hero-container {
+    max-width: var(--container-xl);
+    margin: 0 auto;
+    padding: 0 var(--space-4);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-12);
+    align-items: center;
+  }
+  
+  .hero-content {
+    position: relative;
+    z-index: 1;
+  }
+  
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-4);
+    background: rgba(212, 175, 55, 0.1);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-radius: var(--radius-full);
+    font-size: var(--text-sm);
+    color: var(--accent-gold);
+    margin-bottom: var(--space-6);
+  }
+  
+  .hero-badge-icon {
+    font-size: var(--text-base);
+    animation: glow 2s ease-in-out infinite;
+  }
+  
+  .hero-title {
+    font-size: var(--text-5xl);
+    font-weight: var(--font-bold);
+    line-height: var(--leading-tight);
+    margin-bottom: var(--space-6);
+    color: var(--text-primary);
+  }
+  
+  .hero-title-highlight {
+    color: var(--accent-gold);
+    display: block;
+  }
+  
+  .hero-description {
+    font-size: var(--text-lg);
+    color: var(--text-secondary);
+    line-height: var(--leading-relaxed);
+    margin-bottom: var(--space-8);
+    max-width: 500px;
+  }
+  
+  .hero-actions {
+    display: flex;
+    gap: var(--space-4);
+    margin-bottom: var(--space-12);
+  }
+  
+  .hero-stats {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+  }
+  
+  .hero-stat {
+    text-align: center;
+  }
+  
+  .hero-stat-number {
+    display: block;
+    font-size: var(--text-3xl);
+    font-weight: var(--font-bold);
+    color: var(--accent-gold);
+    line-height: 1;
+  }
+  
+  .hero-stat-label {
+    display: block;
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+    margin-top: var(--space-1);
+  }
+  
+  .hero-stat-divider {
+    width: 1px;
+    height: 40px;
+    background: rgba(212, 175, 55, 0.2);
+  }
+  
+  /* 英雄视觉 */
+  .hero-visual {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+  }
+  
+  .hero-card-stack {
+    position: relative;
+    width: 300px;
+    height: 400px;
+  }
+  
+  .hero-card {
+    position: absolute;
+    width: 200px;
+    height: 300px;
+    background: var(--gradient-dark);
+    border: var(--border-thin);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-mystical-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition-slow);
+  }
+  
+  .hero-card-inner {
+    text-align: center;
+  }
+  
+  .hero-card-symbol {
+    font-size: 48px;
+    color: var(--accent-gold);
+    margin-bottom: var(--space-2);
+    animation: glow 2s ease-in-out infinite;
+  }
+  
+  .hero-card-name {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    font-weight: var(--font-medium);
+  }
+  
+  .hero-card-1 {
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%) rotate(-5deg);
+    z-index: 3;
+  }
+  
+  .hero-card-2 {
+    top: 20px;
+    left: 20px;
+    transform: rotate(-15deg);
+    z-index: 2;
+    opacity: 0.8;
+  }
+  
+  .hero-card-3 {
+    top: 20px;
+    right: 20px;
+    transform: rotate(15deg);
+    z-index: 1;
+    opacity: 0.6;
+  }
+  
+  .hero-card-stack:hover .hero-card-1 {
+    transform: translateX(-50%) rotate(0deg) translateY(-10px);
+  }
+  
+  .hero-card-stack:hover .hero-card-2 {
+    transform: rotate(-10deg) translateX(-20px);
+    opacity: 0.9;
+  }
+  
+  .hero-card-stack:hover .hero-card-3 {
+    transform: rotate(10deg) translateX(20px);
+    opacity: 0.7;
+  }
+  
+
+  
+  /* 功能特色 */
+  .features {
+    padding: var(--space-20) 0;
+    background: var(--bg-secondary);
+  }
+  
+  .features-container {
+    max-width: var(--container-xl);
+    margin: 0 auto;
+    padding: 0 var(--space-4);
+  }
+  
+  .section-header {
+    text-align: center;
+    margin-bottom: var(--space-12);
+  }
+  
+  .section-title {
+    font-size: var(--text-4xl);
+    font-weight: var(--font-bold);
+    color: var(--accent-gold);
+    margin-bottom: var(--space-4);
+  }
+  
+  .section-description {
+    font-size: var(--text-lg);
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-6);
+  }
+  
+  .feature-card {
+    background: var(--bg-tertiary);
+    border: var(--border-thin);
+    border-radius: var(--radius-lg);
+    padding: var(--space-8);
+    text-align: center;
+    transition: all var(--transition-normal);
+  }
+  
+  .feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-mystical-lg);
+    border-color: rgba(212, 175, 55, 0.4);
+  }
+  
+  .feature-icon {
+    font-size: 48px;
+    margin-bottom: var(--space-4);
+  }
+  
+  .feature-title {
+    font-size: var(--text-xl);
+    font-weight: var(--font-bold);
+    color: var(--text-primary);
+    margin-bottom: var(--space-3);
+  }
+  
+  .feature-description {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    line-height: var(--leading-relaxed);
+  }
+  
+  /* 课程预览 */
+  .courses-preview {
+    padding: var(--space-20) 0;
+  }
+  
+  .courses-container {
+    max-width: var(--container-xl);
+    margin: 0 auto;
+    padding: 0 var(--space-4);
+  }
+  
+  .modules-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-6);
+    margin-bottom: var(--space-12);
+  }
+  
+  .module-card {
+    background: var(--gradient-dark);
+    border: var(--border-thin);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+    transition: all var(--transition-normal);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .module-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--gradient-gold);
+    opacity: 0.5;
+  }
+  
+  .module-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-mystical-lg);
+    border-color: rgba(212, 175, 55, 0.4);
+  }
+  
+  .module-number {
+    font-size: var(--text-4xl);
+    font-weight: var(--font-bold);
+    color: var(--accent-gold);
+    opacity: 0.3;
+    margin-bottom: var(--space-2);
+  }
+  
+  .module-title {
+    font-size: var(--text-lg);
+    font-weight: var(--font-bold);
+    color: var(--text-primary);
+    margin-bottom: var(--space-2);
+  }
+  
+  .module-description {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    margin-bottom: var(--space-4);
+    line-height: var(--leading-relaxed);
+  }
+  
+  .module-lessons {
+    display: inline-block;
+    padding: var(--space-1) var(--space-3);
+    background: rgba(212, 175, 55, 0.1);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-radius: var(--radius-full);
+    font-size: var(--text-xs);
+    color: var(--accent-gold);
+  }
+  
+  .courses-cta {
+    text-align: center;
+  }
+  
+  /* 每日抽牌 */
+  .daily-draw {
+    padding: var(--space-20) 0;
+    background: var(--bg-secondary);
+  }
+  
+  .daily-container {
+    max-width: var(--container-xl);
+    margin: 0 auto;
+    padding: 0 var(--space-4);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-12);
+    align-items: center;
+  }
+  
+  .daily-content {
+    position: relative;
+    z-index: 1;
+  }
+  
+  .daily-content .section-title {
+    text-align: left;
+  }
+  
+  .daily-content .section-description {
+    text-align: left;
+    margin: 0 0 var(--space-8) 0;
+  }
+  
+  .daily-visual {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .daily-card {
+    width: 250px;
+    height: 375px;
+    background: var(--gradient-dark);
+    border: var(--border-thin);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-mystical-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: float 3s ease-in-out infinite;
+  }
+  
+  .daily-card-inner {
+    text-align: center;
+  }
+  
+  .daily-card-symbol {
+    font-size: 64px;
+    color: var(--accent-gold);
+    margin-bottom: var(--space-4);
+    animation: glow 2s ease-in-out infinite;
+  }
+  
+  .daily-card-text {
+    font-size: var(--text-lg);
+    color: var(--text-secondary);
+    font-weight: var(--font-medium);
+  }
+  
+  /* 学习社区 */
+  .community {
+    padding: var(--space-20) 0;
+  }
+  
+  .community-container {
+    max-width: var(--container-xl);
+    margin: 0 auto;
+    padding: 0 var(--space-4);
+  }
+  
+  .community-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-6);
+  }
+  
+  .community-stat {
+    text-align: center;
+    padding: var(--space-8);
+    background: var(--gradient-dark);
+    border: var(--border-thin);
+    border-radius: var(--radius-lg);
+    transition: all var(--transition-normal);
+  }
+  
+  .community-stat:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-mystical-lg);
+    border-color: rgba(212, 175, 55, 0.4);
+  }
+  
+  .community-stat-icon {
+    font-size: 48px;
+    margin-bottom: var(--space-4);
+  }
+  
+  .community-stat-number {
+    font-size: var(--text-3xl);
+    font-weight: var(--font-bold);
+    color: var(--accent-gold);
+    margin-bottom: var(--space-2);
+  }
+  
+  .community-stat-label {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+  }
+  
+  /* CTA 区域 */
+  .cta {
+    padding: var(--space-20) 0;
+    background: var(--bg-secondary);
+    text-align: center;
+  }
+  
+  .cta-container {
+    max-width: var(--container-lg);
+    margin: 0 auto;
+    padding: 0 var(--space-4);
+  }
+  
+  .cta-title {
+    font-size: var(--text-4xl);
+    font-weight: var(--font-bold);
+    color: var(--accent-gold);
+    margin-bottom: var(--space-4);
+  }
+  
+  .cta-description {
+    font-size: var(--text-lg);
+    color: var(--text-secondary);
+    margin-bottom: var(--space-8);
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  .cta-actions {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-4);
+  }
+  
+  /* 响应式设计 */
+  @media (max-width: 1024px) {
+    .hero-container {
+      grid-template-columns: 1fr;
+      text-align: center;
+    }
+    
+    .hero-content {
+      order: 2;
+    }
+    
+    .hero-visual {
+      order: 1;
+    }
+    
+    .hero-description {
+      margin: 0 auto var(--space-8);
+    }
+    
+    .hero-actions {
+      justify-content: center;
+    }
+    
+    .hero-stats {
+      justify-content: center;
+    }
+    
+    .features-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .modules-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .daily-container {
+      grid-template-columns: 1fr;
+      text-align: center;
+    }
+    
+    .daily-content .section-title,
+    .daily-content .section-description {
+      text-align: center;
+    }
+    
+    .community-stats {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .hero {
+      padding: var(--space-12) 0;
+    }
+    
+    .hero-title {
+      font-size: var(--text-4xl);
+    }
+    
+    .hero-actions {
+      flex-direction: column;
+      align-items: center;
+    }
+    
+    .hero-stats {
+      flex-wrap: wrap;
+      gap: var(--space-4);
+    }
+    
+    .hero-card-stack {
+      width: 200px;
+      height: 300px;
+    }
+    
+    .hero-card {
+      width: 150px;
+      height: 225px;
+    }
+    
+    .features {
+      padding: var(--space-12) 0;
+    }
+    
+    .features-grid {
+      grid-template-columns: 1fr;
+    }
+    
+    .courses-preview {
+      padding: var(--space-12) 0;
+    }
+    
+    .modules-grid {
+      grid-template-columns: 1fr;
+    }
+    
+    .daily-draw {
+      padding: var(--space-12) 0;
+    }
+    
+    .daily-card {
+      width: 200px;
+      height: 300px;
+    }
+    
+    .community {
+      padding: var(--space-12) 0;
+    }
+    
+    .community-stats {
+      grid-template-columns: 1fr;
+    }
+    
+    .cta {
+      padding: var(--space-12) 0;
+    }
+    
+    .cta-title {
+      font-size: var(--text-3xl);
+    }
+    
+    .cta-actions {
+      flex-direction: column;
+      align-items: center;
+    }
+  }
+</style>

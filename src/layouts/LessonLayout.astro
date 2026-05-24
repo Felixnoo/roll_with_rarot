@@ -1,0 +1,514 @@
+---
+/**
+ * 课程布局组件
+ * 塔罗牌学习平台 - 课程页面专用布局
+ * 
+ * @author Tarot Learning Platform
+ * @date 2024-01-01
+ */
+
+interface Props {
+  title: string;
+  module: string;
+  lesson: number;
+  totalLessons: number;
+  prevLesson?: string;
+  nextLesson?: string;
+}
+
+const {
+  title,
+  module,
+  lesson,
+  totalLessons,
+  prevLesson,
+  nextLesson
+} = Astro.props;
+
+// 计算进度百分比
+const progress = (lesson / totalLessons) * 100;
+---
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{title} - 塔罗牌学习平台</title>
+  
+  <!-- 全局样式 -->
+  <style is:global>
+    @import '../styles/global.css';
+    @import '../styles/components.css';
+  </style>
+</head>
+<body>
+  <!-- 课程头部 -->
+  <header class="lesson-header">
+    <div class="lesson-header-container">
+      <div class="lesson-header-left">
+        <a href="/courses" class="lesson-back-link">
+          <span class="lesson-back-icon">←</span>
+          <span>返回课程</span>
+        </a>
+      </div>
+      
+      <div class="lesson-header-center">
+        <div class="lesson-progress">
+          <div class="lesson-progress-info">
+            <span class="lesson-progress-module">{module}</span>
+            <span class="lesson-progress-lesson">第 {lesson} 课 / 共 {totalLessons} 课</span>
+          </div>
+          <div class="lesson-progress-bar">
+            <div class="lesson-progress-fill" style={`width: ${progress}%`}></div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="lesson-header-right">
+        <button class="btn btn-ghost btn-sm" id="lesson-notes-btn">
+          <span>📝</span>
+          <span>笔记</span>
+        </button>
+      </div>
+    </div>
+  </header>
+  
+  <!-- 课程内容 -->
+  <main class="lesson-main">
+    <div class="lesson-container">
+      <!-- 课程侧边栏 -->
+      <aside class="lesson-sidebar">
+        <nav class="lesson-nav">
+          <slot name="sidebar" />
+        </nav>
+      </aside>
+      
+      <!-- 课程内容区 -->
+      <article class="lesson-content">
+        <slot />
+      </article>
+    </div>
+  </main>
+  
+  <!-- 课程底部导航 -->
+  <footer class="lesson-footer">
+    <div class="lesson-footer-container">
+      <div class="lesson-footer-left">
+        {prevLesson && (
+          <a href={prevLesson} class="btn btn-secondary">
+            <span>←</span>
+            <span>上一课</span>
+          </a>
+        )}
+      </div>
+      
+      <div class="lesson-footer-center">
+        <button class="btn btn-primary" id="lesson-complete-btn">
+          <span>✓</span>
+          <span>完成课程</span>
+        </button>
+      </div>
+      
+      <div class="lesson-footer-right">
+        {nextLesson && (
+          <a href={nextLesson} class="btn btn-secondary">
+            <span>下一课</span>
+            <span>→</span>
+          </a>
+        )}
+      </div>
+    </div>
+  </footer>
+  
+  <!-- 笔记模态框 -->
+  <div class="modal-backdrop" id="notes-modal" style="display: none;">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">课程笔记</h3>
+        <button class="modal-close" id="notes-modal-close">✕</button>
+      </div>
+      <div class="modal-body">
+        <textarea 
+          class="textarea" 
+          id="lesson-notes-textarea"
+          placeholder="在这里记录你的学习笔记..."
+          rows="10"
+        ></textarea>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="notes-modal-cancel">取消</button>
+        <button class="btn btn-primary" id="notes-modal-save">保存</button>
+      </div>
+    </div>
+  </div>
+  
+  <!-- 全局脚本 -->
+  <script>
+    // 笔记模态框
+    const notesBtn = document.getElementById('lesson-notes-btn');
+    const notesModal = document.getElementById('notes-modal');
+    const notesModalClose = document.getElementById('notes-modal-close');
+    const notesModalCancel = document.getElementById('notes-modal-cancel');
+    const notesModalSave = document.getElementById('notes-modal-save');
+    const notesTextarea = document.getElementById('lesson-notes-textarea') as HTMLTextAreaElement;
+    
+    if (notesBtn && notesModal) {
+      notesBtn.addEventListener('click', () => {
+        notesModal.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+        
+        // 加载保存的笔记
+        const savedNotes = localStorage.getItem('lesson-notes');
+        if (savedNotes && notesTextarea) {
+          notesTextarea.value = savedNotes;
+        }
+      });
+      
+      const closeModal = () => {
+        notesModal.style.display = 'none';
+        document.body.style.overflow = '';
+      };
+      
+      notesModalClose?.addEventListener('click', closeModal);
+      notesModalCancel?.addEventListener('click', closeModal);
+      
+      notesModalSave?.addEventListener('click', () => {
+        if (notesTextarea) {
+          localStorage.setItem('lesson-notes', notesTextarea.value);
+          closeModal();
+        }
+      });
+    }
+    
+    // 完成课程按钮
+    const completeBtn = document.getElementById('lesson-complete-btn');
+    
+    if (completeBtn) {
+      completeBtn.addEventListener('click', () => {
+        // 这里会调用 Supabase 保存进度
+        completeBtn.textContent = '✓ 已完成';
+        completeBtn.classList.add('completed');
+        
+        // 显示成功提示
+        showToast('课程已完成！', 'success');
+      });
+    }
+    
+    // Toast 提示函数
+    function showToast(message: string, type: string = 'info') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      
+      const toast = document.createElement('div');
+      toast.className = `toast toast-${type}`;
+      toast.innerHTML = `
+        <div class="toast-content">
+          <span class="toast-icon">${type === 'success' ? '✓' : 'ℹ'}</span>
+          <span class="toast-message">${message}</span>
+        </div>
+      `;
+      
+      container.appendChild(toast);
+      
+      setTimeout(() => {
+        toast.remove();
+      }, 3000);
+    }
+  </script>
+</body>
+</html>
+
+<style>
+  /* 课程头部样式 */
+  .lesson-header {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-sticky);
+    background: rgba(10, 10, 18, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+  }
+  
+  .lesson-header-container {
+    max-width: var(--container-xl);
+    margin: 0 auto;
+    padding: 0 var(--space-4);
+    height: var(--header-height);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  
+  .lesson-header-left {
+    flex: 1;
+  }
+  
+  .lesson-header-center {
+    flex: 2;
+    display: flex;
+    justify-content: center;
+  }
+  
+  .lesson-header-right {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+  }
+  
+  .lesson-back-link {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: var(--text-sm);
+    transition: color var(--transition-fast);
+  }
+  
+  .lesson-back-link:hover {
+    color: var(--accent-gold);
+  }
+  
+  .lesson-back-icon {
+    font-size: var(--text-lg);
+  }
+  
+  .lesson-progress {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    width: 100%;
+    max-width: 400px;
+  }
+  
+  .lesson-progress-info {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+  }
+  
+  .lesson-progress-module {
+    color: var(--accent-gold);
+    font-weight: var(--font-medium);
+  }
+  
+  .lesson-progress-bar {
+    width: 100%;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+  }
+  
+  .lesson-progress-fill {
+    height: 100%;
+    background: var(--gradient-gold);
+    border-radius: var(--radius-full);
+    transition: width var(--transition-slow);
+  }
+  
+  /* 课程主内容 */
+  .lesson-main {
+    min-height: calc(100vh - var(--header-height) - 80px);
+  }
+  
+  .lesson-container {
+    max-width: var(--container-xl);
+    margin: 0 auto;
+    padding: var(--space-8) var(--space-4);
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: var(--space-8);
+  }
+  
+  /* 课程侧边栏 */
+  .lesson-sidebar {
+    position: sticky;
+    top: calc(var(--header-height) + var(--space-8));
+    height: fit-content;
+    max-height: calc(100vh - var(--header-height) - var(--space-16));
+    overflow-y: auto;
+  }
+  
+  .lesson-nav {
+    background: var(--bg-secondary);
+    border: var(--border-thin);
+    border-radius: var(--radius-lg);
+    padding: var(--space-4);
+  }
+  
+  /* 课程内容区 */
+  .lesson-content {
+    background: var(--bg-secondary);
+    border: var(--border-thin);
+    border-radius: var(--radius-lg);
+    padding: var(--space-8);
+    line-height: var(--leading-relaxed);
+  }
+  
+  .lesson-content h1 {
+    font-size: var(--text-3xl);
+    color: var(--accent-gold);
+    margin-bottom: var(--space-6);
+    padding-bottom: var(--space-4);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+  }
+  
+  .lesson-content h2 {
+    font-size: var(--text-2xl);
+    color: var(--text-primary);
+    margin-top: var(--space-8);
+    margin-bottom: var(--space-4);
+  }
+  
+  .lesson-content h3 {
+    font-size: var(--text-xl);
+    color: var(--text-primary);
+    margin-top: var(--space-6);
+    margin-bottom: var(--space-3);
+  }
+  
+  .lesson-content p {
+    color: var(--text-secondary);
+    margin-bottom: var(--space-4);
+  }
+  
+  .lesson-content ul,
+  .lesson-content ol {
+    margin-bottom: var(--space-4);
+    padding-left: var(--space-6);
+  }
+  
+  .lesson-content li {
+    color: var(--text-secondary);
+    margin-bottom: var(--space-2);
+  }
+  
+  .lesson-content blockquote {
+    border-left: 3px solid var(--accent-gold);
+    padding-left: var(--space-4);
+    margin: var(--space-6) 0;
+    font-style: italic;
+    color: var(--text-secondary);
+    background: rgba(212, 175, 55, 0.05);
+    padding: var(--space-4);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  }
+  
+  .lesson-content img {
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--radius-md);
+    margin: var(--space-4) 0;
+  }
+  
+  .lesson-content code {
+    background: rgba(212, 175, 55, 0.1);
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-sm);
+    font-size: 0.9em;
+    color: var(--accent-gold);
+  }
+  
+  .lesson-content pre {
+    background: var(--bg-tertiary);
+    padding: var(--space-4);
+    border-radius: var(--radius-md);
+    overflow-x: auto;
+    margin-bottom: var(--space-4);
+    border: var(--border-thin);
+  }
+  
+  .lesson-content pre code {
+    background: none;
+    padding: 0;
+    color: var(--text-primary);
+  }
+  
+  /* 课程底部导航 */
+  .lesson-footer {
+    position: sticky;
+    bottom: 0;
+    z-index: var(--z-sticky);
+    background: rgba(10, 10, 18, 0.95);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(212, 175, 55, 0.1);
+  }
+  
+  .lesson-footer-container {
+    max-width: var(--container-xl);
+    margin: 0 auto;
+    padding: var(--space-4);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  
+  .lesson-footer-left,
+  .lesson-footer-right {
+    flex: 1;
+  }
+  
+  .lesson-footer-right {
+    display: flex;
+    justify-content: flex-end;
+  }
+  
+  .lesson-footer-center {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+  }
+  
+  .btn.completed {
+    background: var(--success);
+    border-color: var(--success);
+  }
+  
+  /* 响应式设计 */
+  @media (max-width: 1024px) {
+    .lesson-container {
+      grid-template-columns: 1fr;
+    }
+    
+    .lesson-sidebar {
+      position: static;
+      max-height: none;
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .lesson-header-container {
+      padding: 0 var(--space-3);
+    }
+    
+    .lesson-header-center {
+      display: none;
+    }
+    
+    .lesson-container {
+      padding: var(--space-4) var(--space-3);
+    }
+    
+    .lesson-content {
+      padding: var(--space-4);
+    }
+    
+    .lesson-footer-container {
+      padding: var(--space-3);
+    }
+    
+    .lesson-footer-left,
+    .lesson-footer-right {
+      flex: none;
+    }
+    
+    .lesson-footer-center {
+      flex: 1;
+    }
+  }
+</style>

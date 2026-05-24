@@ -1,0 +1,425 @@
+---
+/**
+ * 卡牌详情页面
+ * 塔罗牌学习平台 - 单张卡牌详情
+ * 
+ * @author Tarot Learning Platform
+ * @date 2024-01-01
+ */
+
+import Layout from '../../layouts/Layout.astro';
+import { getCardById, allCards } from '../../data/cards';
+
+// 获取卡牌ID
+const { id } = Astro.params;
+
+// 获取卡牌数据
+const card = getCardById(id || '');
+
+// 如果卡牌不存在，返回404
+if (!card) {
+  return Astro.redirect('/404');
+}
+
+// 获取相关卡牌（同花色或同类型）
+const relatedCards = allCards
+  .filter(c => c.id !== card.id && (c.type === card.type || c.suit === card.suit))
+  .slice(0, 4);
+---
+
+<Layout title={`${card.name} - ${card.nameEn}`}>
+  <div class="card-detail-page">
+    <!-- 页面头部 -->
+    <header class="card-detail-header">
+      <div class="header-container">
+        <a href="/cards" class="back-link">
+          <span>←</span>
+          <span>返回卡牌库</span>
+        </a>
+      </div>
+    </header>
+    
+    <!-- 卡牌详情 -->
+    <section class="card-detail">
+      <div class="detail-container">
+        <!-- 卡牌图片 -->
+        <div class="card-image-section">
+          <div class="card-image-wrapper">
+            <img 
+              src={card.imageUrl} 
+              alt={card.name}
+              class="card-image"
+            />
+          </div>
+          
+          <!-- 卡牌基本信息 -->
+          <div class="card-badges">
+            <span class="badge badge-primary">
+              {card.type === 'major' ? '大阿尔卡纳' : '小阿尔卡纳'}
+            </span>
+            {card.suit && (
+              <span class="badge badge-info">
+                {card.suit === 'cups' && '圣杯'}
+                {card.suit === 'pentacles' && '星币'}
+                {card.suit === 'swords' && '宝剑'}
+                {card.suit === 'wands' && '权杖'}
+              </span>
+            )}
+            {card.element && (
+              <span class="badge badge-warning">
+                {card.element}
+              </span>
+            )}
+          </div>
+        </div>
+        
+        <!-- 卡牌信息 -->
+        <div class="card-info-section">
+          <div class="card-header">
+            <h1 class="card-title">{card.name}</h1>
+            <p class="card-subtitle">{card.nameEn}</p>
+          </div>
+          
+          <!-- 关键词 -->
+          <div class="card-keywords">
+            <h3 class="section-title">正位关键词</h3>
+            <div class="keywords-list">
+              {card.keywords.map(keyword => (
+                <span class="keyword-tag">{keyword}</span>
+              ))}
+            </div>
+          </div>
+          
+          <div class="card-keywords">
+            <h3 class="section-title">逆位关键词</h3>
+            <div class="keywords-list">
+              {card.keywordsReversed.map(keyword => (
+                <span class="keyword-tag reversed">{keyword}</span>
+              ))}
+            </div>
+          </div>
+          
+          <!-- 描述 -->
+          <div class="card-description">
+            <h3 class="section-title">牌面描述</h3>
+            <p class="description-text">{card.description}</p>
+          </div>
+          
+          <!-- 象征信息 -->
+          <div class="card-symbolism">
+            <h3 class="section-title">象征信息</h3>
+            <div class="symbolism-grid">
+              {card.element && (
+                <div class="symbolism-item">
+                  <span class="symbolism-label">元素</span>
+                  <span class="symbolism-value">{card.element}</span>
+                </div>
+              )}
+              {card.astrology && (
+                <div class="symbolism-item">
+                  <span class="symbolism-label">星象</span>
+                  <span class="symbolism-value">{card.astrology}</span>
+                </div>
+              )}
+              {card.numerology !== undefined && (
+                <div class="symbolism-item">
+                  <span class="symbolism-label">数字</span>
+                  <span class="symbolism-value">{card.numerology}</span>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- 相关卡牌 -->
+    {relatedCards.length > 0 && (
+      <section class="related-cards">
+        <div class="related-container">
+          <h2 class="section-title">相关卡牌</h2>
+          <div class="related-grid">
+            {relatedCards.map(relatedCard => (
+              <a href={`/cards/${relatedCard.id}`} class="related-card">
+                <div class="related-image-wrapper">
+                  <img 
+                    src={relatedCard.imageUrl} 
+                    alt={relatedCard.name}
+                    class="related-image"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="related-info">
+                  <h4 class="related-name">{relatedCard.name}</h4>
+                  <p class="related-name-en">{relatedCard.nameEn}</p>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+  </div>
+</Layout>
+
+<style>
+  /* 页面样式 */
+  .card-detail-page {
+    min-height: 100vh;
+  }
+  
+  /* 页面头部 */
+  .card-detail-header {
+    background: var(--bg-secondary);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+    padding: var(--space-4) 0;
+  }
+  
+  .header-container {
+    max-width: var(--container-xl);
+    margin: 0 auto;
+    padding: 0 var(--space-4);
+  }
+  
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: var(--text-sm);
+    transition: color var(--transition-fast);
+  }
+  
+  .back-link:hover {
+    color: var(--accent-gold);
+  }
+  
+  /* 卡牌详情 */
+  .card-detail {
+    padding: var(--space-8) 0;
+  }
+  
+  .detail-container {
+    max-width: var(--container-xl);
+    margin: 0 auto;
+    padding: 0 var(--space-4);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-12);
+  }
+  
+  /* 卡牌图片 */
+  .card-image-section {
+    position: sticky;
+    top: calc(var(--header-height) + var(--space-8));
+  }
+  
+  .card-image-wrapper {
+    background: var(--gradient-dark);
+    border: var(--border-thin);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-mystical-lg);
+  }
+  
+  .card-image {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  
+  .card-badges {
+    display: flex;
+    gap: var(--space-2);
+    margin-top: var(--space-4);
+    flex-wrap: wrap;
+  }
+  
+  /* 卡牌信息 */
+  .card-info-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+  }
+  
+  .card-header {
+    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    padding-bottom: var(--space-4);
+  }
+  
+  .card-title {
+    font-size: var(--text-4xl);
+    font-weight: var(--font-bold);
+    color: var(--accent-gold);
+    margin-bottom: var(--space-2);
+  }
+  
+  .card-subtitle {
+    font-size: var(--text-xl);
+    color: var(--text-secondary);
+    font-style: italic;
+  }
+  
+  .section-title {
+    font-size: var(--text-lg);
+    font-weight: var(--font-bold);
+    color: var(--text-primary);
+    margin-bottom: var(--space-4);
+  }
+  
+  /* 关键词 */
+  .keywords-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  
+  .keyword-tag {
+    display: inline-block;
+    padding: var(--space-2) var(--space-3);
+    background: rgba(212, 175, 55, 0.1);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-radius: var(--radius-full);
+    font-size: var(--text-sm);
+    color: var(--accent-gold);
+  }
+  
+  .keyword-tag.reversed {
+    background: rgba(139, 0, 0, 0.1);
+    border-color: rgba(139, 0, 0, 0.2);
+    color: #f87171;
+  }
+  
+  /* 描述 */
+  .description-text {
+    font-size: var(--text-base);
+    color: var(--text-secondary);
+    line-height: var(--leading-relaxed);
+  }
+  
+  /* 象征信息 */
+  .symbolism-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-4);
+  }
+  
+  .symbolism-item {
+    background: var(--bg-tertiary);
+    border: var(--border-thin);
+    border-radius: var(--radius-md);
+    padding: var(--space-4);
+    text-align: center;
+  }
+  
+  .symbolism-label {
+    display: block;
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+    margin-bottom: var(--space-2);
+  }
+  
+  .symbolism-value {
+    display: block;
+    font-size: var(--text-lg);
+    font-weight: var(--font-bold);
+    color: var(--accent-gold);
+  }
+  
+  /* 相关卡牌 */
+  .related-cards {
+    background: var(--bg-secondary);
+    padding: var(--space-12) 0;
+  }
+  
+  .related-container {
+    max-width: var(--container-xl);
+    margin: 0 auto;
+    padding: 0 var(--space-4);
+  }
+  
+  .related-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-6);
+    margin-top: var(--space-6);
+  }
+  
+  .related-card {
+    background: var(--gradient-dark);
+    border: var(--border-thin);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    transition: all var(--transition-normal);
+  }
+  
+  .related-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-mystical-lg);
+    border-color: rgba(212, 175, 55, 0.4);
+  }
+  
+  .related-image-wrapper {
+    aspect-ratio: 2/3;
+    overflow: hidden;
+  }
+  
+  .related-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--transition-normal);
+  }
+  
+  .related-card:hover .related-image {
+    transform: scale(1.05);
+  }
+  
+  .related-info {
+    padding: var(--space-4);
+  }
+  
+  .related-name {
+    font-size: var(--text-base);
+    font-weight: var(--font-bold);
+    color: var(--text-primary);
+    margin-bottom: var(--space-1);
+  }
+  
+  .related-name-en {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+  }
+  
+  /* 响应式设计 */
+  @media (max-width: 1024px) {
+    .detail-container {
+      grid-template-columns: 1fr;
+    }
+    
+    .card-image-section {
+      position: static;
+    }
+    
+    .related-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .card-title {
+      font-size: var(--text-3xl);
+    }
+    
+    .symbolism-grid {
+      grid-template-columns: 1fr;
+    }
+    
+    .related-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

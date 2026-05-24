@@ -1,0 +1,839 @@
+---
+/**
+ * 每日抽牌页面
+ * 塔罗牌学习平台 - 每日抽牌功能
+ * 
+ * @author Tarot Learning Platform
+ * @date 2024-01-01
+ */
+
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout title="每日抽牌">
+  <div class="daily-draw-page">
+    <!-- 页面头部 -->
+    <header class="daily-header">
+      <div class="daily-header-container">
+        <h1 class="daily-title">每日抽牌</h1>
+        <p class="daily-description">
+          每天抽取一张牌，反思当下，洞察内心
+        </p>
+      </div>
+    </header>
+    
+    <!-- 抽牌区域 -->
+    <section class="daily-draw-section">
+      <div class="draw-container">
+        <!-- 未抽牌状态 -->
+        <div class="draw-state" id="draw-state">
+          <div class="draw-card-stack">
+            <div class="draw-card" id="draw-card">
+              <div class="draw-card-front">
+                <div class="card-back-design">
+                  <div class="card-back-symbol">✦</div>
+                  <div class="card-back-text">塔罗牌</div>
+                </div>
+              </div>
+              <div class="draw-card-back" id="card-back">
+                <!-- 卡牌内容将通过 JavaScript 动态填充 -->
+              </div>
+            </div>
+          </div>
+          
+          <div class="draw-instructions">
+            <h2 class="draw-subtitle">准备好了吗？</h2>
+            <p class="draw-text">
+              深呼吸，专注于你的问题或意图，然后点击卡牌开始抽牌
+            </p>
+            <button class="btn btn-primary btn-lg draw-btn" id="draw-btn">
+              <span class="draw-btn-icon">✦</span>
+              <span class="draw-btn-text">开始抽牌</span>
+            </button>
+          </div>
+        </div>
+        
+        <!-- 已抽牌状态 -->
+        <div class="drawn-state" id="drawn-state" style="display: none;">
+          <div class="drawn-card">
+            <div class="drawn-card-image">
+              <img id="drawn-card-image" src="" alt="" />
+            </div>
+            <div class="drawn-card-info">
+              <div class="drawn-card-badges">
+                <span class="badge badge-primary" id="drawn-card-type"></span>
+                <span class="badge badge-info" id="drawn-card-suit"></span>
+                <span class="badge badge-warning" id="drawn-card-position"></span>
+              </div>
+              <h2 class="drawn-card-name" id="drawn-card-name"></h2>
+              <p class="drawn-card-name-en" id="drawn-card-name-en"></p>
+            </div>
+          </div>
+          
+          <div class="drawn-details">
+            <!-- 关键词 -->
+            <div class="drawn-keywords">
+              <h3 class="section-title">关键词</h3>
+              <div class="keywords-list" id="drawn-keywords"></div>
+            </div>
+            
+            <!-- 牌面描述 -->
+            <div class="drawn-description">
+              <h3 class="section-title">牌面描述</h3>
+              <p class="description-text" id="drawn-description"></p>
+            </div>
+            
+            <!-- 反思提示 -->
+            <div class="drawn-reflection">
+              <h3 class="section-title">今日反思</h3>
+              <div class="reflection-prompts">
+                <div class="reflection-prompt">
+                  <span class="prompt-icon">💭</span>
+                  <p class="prompt-text">这张牌在今天对你意味着什么？</p>
+                </div>
+                <div class="reflection-prompt">
+                  <span class="prompt-icon">🔮</span>
+                  <p class="prompt-text">它如何反映你当前的生活状况？</p>
+                </div>
+                <div class="reflection-prompt">
+                  <span class="prompt-icon">✨</span>
+                  <p class="prompt-text">它给你什么建议或启示？</p>
+                </div>
+              </div>
+            </div>
+            
+            <!-- 个人笔记 -->
+            <div class="drawn-notes">
+              <h3 class="section-title">个人笔记</h3>
+              <textarea 
+                class="textarea" 
+                id="daily-notes"
+                placeholder="记录你对这张牌的感受和思考..."
+                rows="4"
+              ></textarea>
+              <button class="btn btn-secondary" id="save-notes-btn">
+                保存笔记
+              </button>
+            </div>
+            
+            <!-- 操作按钮 -->
+            <div class="drawn-actions">
+              <button class="btn btn-secondary" id="share-btn">
+                <span>📤</span>
+                <span>分享</span>
+              </button>
+              <button class="btn btn-secondary" id="history-btn">
+                <span>📅</span>
+                <span>历史记录</span>
+              </button>
+              <button class="btn btn-primary" id="new-draw-btn">
+                <span>🔄</span>
+                <span>重新抽牌</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- 抽牌历史 -->
+    <section class="daily-history">
+      <div class="history-container">
+        <h2 class="section-title">抽牌历史</h2>
+        <div class="history-grid" id="history-grid">
+          <!-- 历史记录将通过 JavaScript 动态填充 -->
+          <div class="history-empty">
+            <div class="empty-state">
+              <div class="empty-state-icon">📅</div>
+              <h3 class="empty-state-title">暂无历史记录</h3>
+              <p class="empty-state-description">
+                开始每日抽牌，记录你的塔罗牌之旅
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</Layout>
+
+<style>
+  /* 页面样式 */
+  .daily-draw-page {
+    min-height: 100vh;
+  }
+  
+  /* 页面头部 */
+  .daily-header {
+    background: var(--gradient-radial);
+    padding: var(--space-12) 0;
+    text-align: center;
+  }
+  
+  .daily-header-container {
+    max-width: var(--container-xl);
+    margin: 0 auto;
+    padding: 0 var(--space-4);
+  }
+  
+  .daily-title {
+    font-size: var(--text-4xl);
+    font-weight: var(--font-bold);
+    color: var(--accent-gold);
+    margin-bottom: var(--space-4);
+  }
+  
+  .daily-description {
+    font-size: var(--text-lg);
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  
+  /* 抽牌区域 */
+  .daily-draw-section {
+    padding: var(--space-12) 0;
+  }
+  
+  .draw-container {
+    max-width: var(--container-lg);
+    margin: 0 auto;
+    padding: 0 var(--space-4);
+  }
+  
+  /* 抽牌状态 */
+  .draw-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-8);
+  }
+  
+  .draw-card-stack {
+    perspective: 1000px;
+  }
+  
+  .draw-card {
+    width: 250px;
+    height: 375px;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.6s ease-in-out;
+    cursor: pointer;
+  }
+  
+  .draw-card.flipped {
+    transform: rotateY(180deg);
+  }
+  
+  .draw-card-front,
+  .draw-card-back {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+  
+  .draw-card-front {
+    background: var(--gradient-dark);
+    border: var(--border-thin);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .draw-card-back {
+    transform: rotateY(180deg);
+    background: var(--gradient-dark);
+    border: var(--border-thin);
+  }
+  
+  .card-back-design {
+    text-align: center;
+  }
+  
+  .card-back-symbol {
+    font-size: 64px;
+    color: var(--accent-gold);
+    animation: glow 2s ease-in-out infinite;
+  }
+  
+  .card-back-text {
+    font-size: var(--text-lg);
+    color: var(--text-secondary);
+    margin-top: var(--space-4);
+  }
+  
+  .draw-instructions {
+    text-align: center;
+  }
+  
+  .draw-subtitle {
+    font-size: var(--text-2xl);
+    font-weight: var(--font-bold);
+    color: var(--text-primary);
+    margin-bottom: var(--space-3);
+  }
+  
+  .draw-text {
+    font-size: var(--text-base);
+    color: var(--text-secondary);
+    margin-bottom: var(--space-6);
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  .draw-btn {
+    animation: pulse 2s ease-in-out infinite;
+  }
+  
+  .draw-btn-icon {
+    font-size: var(--text-lg);
+  }
+  
+  /* 已抽牌状态 */
+  .drawn-state {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+  }
+  
+  .drawn-card {
+    display: flex;
+    gap: var(--space-8);
+    align-items: flex-start;
+    background: var(--gradient-dark);
+    border: var(--border-thin);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+  }
+  
+  .drawn-card-image {
+    width: 200px;
+    flex-shrink: 0;
+  }
+  
+  .drawn-card-image img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-mystical-lg);
+  }
+  
+  .drawn-card-info {
+    flex: 1;
+  }
+  
+  .drawn-card-badges {
+    display: flex;
+    gap: var(--space-2);
+    margin-bottom: var(--space-4);
+    flex-wrap: wrap;
+  }
+  
+  .drawn-card-name {
+    font-size: var(--text-3xl);
+    font-weight: var(--font-bold);
+    color: var(--accent-gold);
+    margin-bottom: var(--space-2);
+  }
+  
+  .drawn-card-name-en {
+    font-size: var(--text-lg);
+    color: var(--text-secondary);
+    font-style: italic;
+  }
+  
+  /* 详情区域 */
+  .drawn-details {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+  }
+  
+  .section-title {
+    font-size: var(--text-xl);
+    font-weight: var(--font-bold);
+    color: var(--text-primary);
+    margin-bottom: var(--space-4);
+  }
+  
+  /* 关键词 */
+  .keywords-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  
+  .keyword-tag {
+    display: inline-block;
+    padding: var(--space-2) var(--space-3);
+    background: rgba(212, 175, 55, 0.1);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-radius: var(--radius-full);
+    font-size: var(--text-sm);
+    color: var(--accent-gold);
+  }
+  
+  /* 描述 */
+  .description-text {
+    font-size: var(--text-base);
+    color: var(--text-secondary);
+    line-height: var(--leading-relaxed);
+  }
+  
+  /* 反思提示 */
+  .reflection-prompts {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+  
+  .reflection-prompt {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    background: rgba(212, 175, 55, 0.05);
+    border: 1px solid rgba(212, 175, 55, 0.1);
+    border-radius: var(--radius-md);
+  }
+  
+  .prompt-icon {
+    font-size: var(--text-xl);
+    flex-shrink: 0;
+  }
+  
+  .prompt-text {
+    font-size: var(--text-base);
+    color: var(--text-secondary);
+    line-height: var(--leading-relaxed);
+  }
+  
+  /* 个人笔记 */
+  .drawn-notes {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+  
+  /* 操作按钮 */
+  .drawn-actions {
+    display: flex;
+    gap: var(--space-4);
+    flex-wrap: wrap;
+  }
+  
+  /* 抽牌历史 */
+  .daily-history {
+    background: var(--bg-secondary);
+    padding: var(--space-12) 0;
+  }
+  
+  .history-container {
+    max-width: var(--container-xl);
+    margin: 0 auto;
+    padding: 0 var(--space-4);
+  }
+  
+  .history-grid {
+    margin-top: var(--space-6);
+  }
+  
+  .history-empty {
+    padding: var(--space-12) 0;
+  }
+  
+  .empty-state {
+    text-align: center;
+  }
+  
+  .empty-state-icon {
+    font-size: 48px;
+    margin-bottom: var(--space-4);
+  }
+  
+  .empty-state-title {
+    font-size: var(--text-xl);
+    font-weight: var(--font-bold);
+    color: var(--text-primary);
+    margin-bottom: var(--space-2);
+  }
+  
+  .empty-state-description {
+    font-size: var(--text-base);
+    color: var(--text-secondary);
+  }
+  
+  /* 响应式设计 */
+  @media (max-width: 768px) {
+    .daily-header {
+      padding: var(--space-8) 0;
+    }
+    
+    .daily-title {
+      font-size: var(--text-3xl);
+    }
+    
+    .draw-card {
+      width: 200px;
+      height: 300px;
+    }
+    
+    .card-back-symbol {
+      font-size: 48px;
+    }
+    
+    .drawn-card {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    
+    .drawn-card-image {
+      width: 150px;
+    }
+    
+    .drawn-card-badges {
+      justify-content: center;
+    }
+    
+    .drawn-actions {
+      flex-direction: column;
+    }
+    
+    .drawn-actions .btn {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+</style>
+
+<script>
+  // 导入卡牌数据
+  import { getRandomCardWithReversed } from '../../data/cards';
+  
+  // DOM 元素
+  const drawState = document.getElementById('draw-state');
+  const drawnState = document.getElementById('drawn-state');
+  const drawCard = document.getElementById('draw-card');
+  const drawBtn = document.getElementById('draw-btn');
+  const cardBack = document.getElementById('card-back');
+  const drawnCardImage = document.getElementById('drawn-card-image') as HTMLImageElement;
+  const drawnCardType = document.getElementById('drawn-card-type');
+  const drawnCardSuit = document.getElementById('drawn-card-suit');
+  const drawnCardPosition = document.getElementById('drawn-card-position');
+  const drawnCardName = document.getElementById('drawn-card-name');
+  const drawnCardNameEn = document.getElementById('drawn-card-name-en');
+  const drawnKeywords = document.getElementById('drawn-keywords');
+  const drawnDescription = document.getElementById('drawn-description');
+  const dailyNotes = document.getElementById('daily-notes') as HTMLTextAreaElement;
+  const saveNotesBtn = document.getElementById('save-notes-btn');
+  const shareBtn = document.getElementById('share-btn');
+  const historyBtn = document.getElementById('history-btn');
+  const newDrawBtn = document.getElementById('new-draw-btn');
+  const historyGrid = document.getElementById('history-grid');
+  
+  // 当前抽到的牌
+  let currentCard: any = null;
+  let currentIsReversed = false;
+  
+  // 抽牌函数
+  function drawCardHandler() {
+    // 禁用按钮
+    if (drawBtn) {
+      (drawBtn as HTMLButtonElement).disabled = true;
+    }
+    
+    // 翻牌动画
+    if (drawCard) {
+      drawCard.classList.add('flipped');
+    }
+    
+    // 获取随机卡牌
+    const { card, isReversed } = getRandomCardWithReversed();
+    currentCard = card;
+    currentIsReversed = isReversed;
+    
+    // 延迟显示卡牌内容
+    setTimeout(() => {
+      // 更新卡牌背面
+      if (cardBack) {
+        cardBack.innerHTML = `
+          <img src="${card.imageUrl}" alt="${card.name}" style="width: 100%; height: 100%; object-fit: cover;" />
+        `;
+      }
+    }, 300);
+    
+    // 延迟显示结果
+    setTimeout(() => {
+      showDrawnCard(card, isReversed);
+    }, 1000);
+  }
+  
+  // 显示抽到的牌
+  function showDrawnCard(card: any, isReversed: boolean) {
+    // 隐藏抽牌状态，显示结果状态
+    if (drawState) {
+      drawState.style.display = 'none';
+    }
+    if (drawnState) {
+      drawnState.style.display = 'flex';
+    }
+    
+    // 更新卡牌图片
+    if (drawnCardImage) {
+      drawnCardImage.src = card.imageUrl;
+      drawnCardImage.alt = card.name;
+      if (isReversed) {
+        drawnCardImage.style.transform = 'rotate(180deg)';
+      }
+    }
+    
+    // 更新卡牌类型
+    if (drawnCardType) {
+      drawnCardType.textContent = card.type === 'major' ? '大阿尔卡纳' : '小阿尔卡纳';
+    }
+    
+    // 更新花色
+    if (drawnCardSuit) {
+      if (card.suit) {
+        drawnCardSuit.textContent = 
+          card.suit === 'cups' ? '圣杯' :
+          card.suit === 'pentacles' ? '星币' :
+          card.suit === 'swords' ? '宝剑' :
+          card.suit === 'wands' ? '权杖' : '';
+        drawnCardSuit.style.display = 'inline-block';
+      } else {
+        drawnCardSuit.style.display = 'none';
+      }
+    }
+    
+    // 更新正逆位
+    if (drawnCardPosition) {
+      drawnCardPosition.textContent = isReversed ? '逆位' : '正位';
+    }
+    
+    // 更新卡牌名称
+    if (drawnCardName) {
+      drawnCardName.textContent = card.name;
+    }
+    if (drawnCardNameEn) {
+      drawnCardNameEn.textContent = card.nameEn;
+    }
+    
+    // 更新关键词
+    if (drawnKeywords) {
+      const keywords = isReversed ? card.keywordsReversed : card.keywords;
+      drawnKeywords.innerHTML = keywords
+        .map((keyword: string) => `<span class="keyword-tag">${keyword}</span>`)
+        .join('');
+    }
+    
+    // 更新描述
+    if (drawnDescription) {
+      drawnDescription.textContent = card.description;
+    }
+    
+    // 保存到本地存储
+    saveToHistory(card, isReversed);
+  }
+  
+  // 保存到历史记录
+  function saveToHistory(card: any, isReversed: boolean) {
+    const today = new Date().toISOString().split('T')[0];
+    const history = JSON.parse(localStorage.getItem('daily-draw-history') || '[]');
+    
+    // 检查今天是否已经抽过牌
+    const existingIndex = history.findIndex((item: any) => item.date === today);
+    
+    const record = {
+      date: today,
+      cardId: card.id,
+      cardName: card.name,
+      cardNameEn: card.nameEn,
+      isReversed: isReversed,
+      timestamp: Date.now()
+    };
+    
+    if (existingIndex >= 0) {
+      history[existingIndex] = record;
+    } else {
+      history.unshift(record);
+    }
+    
+    // 只保留最近30天的记录
+    if (history.length > 30) {
+      history.splice(30);
+    }
+    
+    localStorage.setItem('daily-draw-history', JSON.stringify(history));
+    
+    // 更新历史显示
+    updateHistoryDisplay();
+  }
+  
+  // 更新历史显示
+  function updateHistoryDisplay() {
+    const history = JSON.parse(localStorage.getItem('daily-draw-history') || '[]');
+    
+    if (historyGrid) {
+      if (history.length === 0) {
+        historyGrid.innerHTML = `
+          <div class="history-empty">
+            <div class="empty-state">
+              <div class="empty-state-icon">📅</div>
+              <h3 class="empty-state-title">暂无历史记录</h3>
+              <p class="empty-state-description">
+                开始每日抽牌，记录你的塔罗牌之旅
+              </p>
+            </div>
+          </div>
+        `;
+      } else {
+        historyGrid.innerHTML = history
+          .slice(0, 7)
+          .map((item: any) => `
+            <div class="history-item">
+              <div class="history-date">${formatDate(item.date)}</div>
+              <div class="history-card">${item.cardName}</div>
+              <div class="history-position">${item.isReversed ? '逆位' : '正位'}</div>
+            </div>
+          `)
+          .join('');
+      }
+    }
+  }
+  
+  // 格式化日期
+  function formatDate(dateStr: string): string {
+    const date = new Date(dateStr);
+    const month = date.getMonth() + 1;
+    const day = date.getDate();
+    return `${month}月${day}日`;
+  }
+  
+  // 保存笔记
+  function saveNotes() {
+    if (dailyNotes && currentCard) {
+      const today = new Date().toISOString().split('T')[0];
+      const notes = JSON.parse(localStorage.getItem('daily-notes') || '{}');
+      notes[today] = dailyNotes.value;
+      localStorage.setItem('daily-notes', JSON.stringify(notes));
+      
+      showToast('笔记已保存', 'success');
+    }
+  }
+  
+  // 显示提示
+  function showToast(message: string, type: string = 'info') {
+    const container = document.getElementById('toast-container');
+    if (!container) return;
+    
+    const toast = document.createElement('div');
+    toast.className = `toast toast-${type}`;
+    toast.innerHTML = `
+      <div class="toast-content">
+        <span class="toast-icon">${type === 'success' ? '✓' : 'ℹ'}</span>
+        <span class="toast-message">${message}</span>
+      </div>
+    `;
+    
+    container.appendChild(toast);
+    
+    setTimeout(() => {
+      toast.remove();
+    }, 3000);
+  }
+  
+  // 重新抽牌
+  function resetDraw() {
+    currentCard = null;
+    currentIsReversed = false;
+    
+    if (drawState) {
+      drawState.style.display = 'flex';
+    }
+    if (drawnState) {
+      drawnState.style.display = 'none';
+    }
+    if (drawCard) {
+      drawCard.classList.remove('flipped');
+    }
+    if (drawBtn) {
+      (drawBtn as HTMLButtonElement).disabled = false;
+    }
+    if (dailyNotes) {
+      dailyNotes.value = '';
+    }
+  }
+  
+  // 事件监听
+  if (drawBtn) {
+    drawBtn.addEventListener('click', drawCardHandler);
+  }
+  
+  if (drawCard) {
+    drawCard.addEventListener('click', drawCardHandler);
+  }
+  
+  if (saveNotesBtn) {
+    saveNotesBtn.addEventListener('click', saveNotes);
+  }
+  
+  if (newDrawBtn) {
+    newDrawBtn.addEventListener('click', resetDraw);
+  }
+  
+  if (shareBtn) {
+    shareBtn.addEventListener('click', () => {
+      if (currentCard) {
+        const text = `今日塔罗牌：${currentCard.name} (${currentIsReversed ? '逆位' : '正位'})\n${currentCard.description}`;
+        
+        if (navigator.share) {
+          navigator.share({
+            title: '每日抽牌',
+            text: text
+          });
+        } else {
+          // 复制到剪贴板
+          navigator.clipboard.writeText(text).then(() => {
+            showToast('已复制到剪贴板', 'success');
+          });
+        }
+      }
+    });
+  }
+  
+  if (historyBtn) {
+    historyBtn.addEventListener('click', () => {
+      // 滚动到历史记录
+      const historySection = document.querySelector('.daily-history');
+      if (historySection) {
+        historySection.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  }
+  
+  // 初始化
+  updateHistoryDisplay();
+  
+  // 检查今天是否已经抽过牌
+  const today = new Date().toISOString().split('T')[0];
+  const history = JSON.parse(localStorage.getItem('daily-draw-history') || '[]');
+  const todayDraw = history.find((item: any) => item.date === today);
+  
+  if (todayDraw) {
+    // 如果今天已经抽过牌，显示之前的牌
+    const { getCardById } = await import('../../data/cards');
+    const card = getCardById(todayDraw.cardId);
+    if (card) {
+      showDrawnCard(card, todayDraw.isReversed);
+    }
+  }
+</script>

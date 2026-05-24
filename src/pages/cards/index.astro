@@ -1,0 +1,591 @@
+---
+/**
+ * 卡牌库页面
+ * 塔罗牌学习平台 - 浏览78张塔罗牌
+ * 
+ * @author Tarot Learning Platform
+ * @date 2024-01-01
+ */
+
+import Layout from '../../layouts/Layout.astro';
+import { allCards, majorArcana, cups, pentacles, swords, wands } from '../../data/cards';
+---
+
+<Layout title="卡牌库">
+  <div class="cards-page">
+    <!-- 页面头部 -->
+    <header class="cards-header">
+      <div class="cards-header-container">
+        <h1 class="cards-title">卡牌库</h1>
+        <p class="cards-description">
+          探索78张韦特塔罗牌，了解每张牌的象征意义和解读方法
+        </p>
+      </div>
+    </header>
+    
+    <!-- 筛选器 -->
+    <section class="cards-filters">
+      <div class="filters-container">
+        <div class="filter-group">
+          <label class="filter-label">卡牌类型</label>
+          <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="all">全部</button>
+            <button class="filter-btn" data-filter="major">大阿尔卡纳</button>
+            <button class="filter-btn" data-filter="minor">小阿尔卡纳</button>
+          </div>
+        </div>
+        
+        <div class="filter-group" id="suit-filter" style="display: none;">
+          <label class="filter-label">花色</label>
+          <div class="filter-buttons">
+            <button class="filter-btn active" data-suit="all">全部</button>
+            <button class="filter-btn" data-suit="cups">圣杯</button>
+            <button class="filter-btn" data-suit="pentacles">星币</button>
+            <button class="filter-btn" data-suit="swords">宝剑</button>
+            <button class="filter-btn" data-suit="wands">权杖</button>
+          </div>
+        </div>
+        
+        <div class="filter-group">
+          <label class="filter-label">搜索</label>
+          <input 
+            type="text" 
+            class="input" 
+            placeholder="搜索卡牌名称..." 
+            id="card-search"
+          />
+        </div>
+      </div>
+    </section>
+    
+    <!-- 卡牌统计 -->
+    <section class="cards-stats">
+      <div class="stats-container">
+        <div class="stat-item">
+          <span class="stat-number" id="total-count">78</span>
+          <span class="stat-label">张卡牌</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" id="filtered-count">78</span>
+          <span class="stat-label">张显示</span>
+        </div>
+      </div>
+    </section>
+    
+    <!-- 卡牌网格 -->
+    <section class="cards-grid-section">
+      <div class="cards-grid-container">
+        <div class="cards-grid" id="cards-grid">
+          {allCards.map((card) => (
+            <div 
+              class="card-item" 
+              data-type={card.type}
+              data-suit={card.suit || ''}
+              data-name={card.name}
+              data-name-en={card.nameEn}
+            >
+              <a href={`/cards/${card.id}`} class="card-link">
+                <div class="card-image-wrapper">
+                  <img 
+                    src={card.imageUrl} 
+                    alt={card.name}
+                    class="card-image"
+                    loading="lazy"
+                  />
+                  <div class="card-overlay">
+                    <span class="card-view">查看详情</span>
+                  </div>
+                </div>
+                <div class="card-info">
+                  <h3 class="card-name">{card.name}</h3>
+                  <p class="card-name-en">{card.nameEn}</p>
+                  <div class="card-meta">
+                    <span class="card-type">
+                      {card.type === 'major' ? '大阿尔卡纳' : '小阿尔卡纳'}
+                    </span>
+                    {card.suit && (
+                      <span class="card-suit">
+                        {card.suit === 'cups' && '圣杯'}
+                        {card.suit === 'pentacles' && '星币'}
+                        {card.suit === 'swords' && '宝剑'}
+                        {card.suit === 'wands' && '权杖'}
+                      </span>
+                    )}
+                  </div>
+                </div>
+              </a>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+    
+    <!-- 空状态 -->
+    <section class="cards-empty" id="cards-empty" style="display: none;">
+      <div class="empty-state">
+        <div class="empty-state-icon">🔍</div>
+        <h3 class="empty-state-title">未找到匹配的卡牌</h3>
+        <p class="empty-state-description">
+          尝试调整筛选条件或搜索关键词
+        </p>
+        <button class="btn btn-secondary" id="clear-filters">
+          清除筛选
+        </button>
+      </div>
+    </section>
+  </div>
+</Layout>
+
+<style>
+  /* 页面样式 */
+  .cards-page {
+    min-height: 100vh;
+  }
+  
+  /* 页面头部 */
+  .cards-header {
+    background: var(--gradient-radial);
+    padding: var(--space-12) 0;
+    text-align: center;
+  }
+  
+  .cards-header-container {
+    max-width: var(--container-xl);
+    margin: 0 auto;
+    padding: 0 var(--space-4);
+  }
+  
+  .cards-title {
+    font-size: var(--text-4xl);
+    font-weight: var(--font-bold);
+    color: var(--accent-gold);
+    margin-bottom: var(--space-4);
+  }
+  
+  .cards-description {
+    font-size: var(--text-lg);
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  
+  /* 筛选器 */
+  .cards-filters {
+    background: var(--bg-secondary);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+    padding: var(--space-6) 0;
+    position: sticky;
+    top: var(--header-height);
+    z-index: var(--z-sticky);
+  }
+  
+  .filters-container {
+    max-width: var(--container-xl);
+    margin: 0 auto;
+    padding: 0 var(--space-4);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-6);
+    align-items: flex-end;
+  }
+  
+  .filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+  
+  .filter-label {
+    font-size: var(--text-sm);
+    font-weight: var(--font-medium);
+    color: var(--text-secondary);
+  }
+  
+  .filter-buttons {
+    display: flex;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+  }
+  
+  .filter-btn {
+    padding: var(--space-2) var(--space-4);
+    background: transparent;
+    border: var(--border-thin);
+    border-radius: var(--radius-md);
+    color: var(--text-secondary);
+    font-size: var(--text-sm);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+  }
+  
+  .filter-btn:hover {
+    background: rgba(212, 175, 55, 0.1);
+    border-color: var(--accent-gold);
+    color: var(--accent-gold);
+  }
+  
+  .filter-btn.active {
+    background: var(--accent-gold);
+    border-color: var(--accent-gold);
+    color: var(--bg-primary);
+  }
+  
+  /* 卡牌统计 */
+  .cards-stats {
+    background: var(--bg-tertiary);
+    padding: var(--space-4) 0;
+  }
+  
+  .stats-container {
+    max-width: var(--container-xl);
+    margin: 0 auto;
+    padding: 0 var(--space-4);
+    display: flex;
+    gap: var(--space-8);
+  }
+  
+  .stat-item {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-2);
+  }
+  
+  .stat-number {
+    font-size: var(--text-2xl);
+    font-weight: var(--font-bold);
+    color: var(--accent-gold);
+  }
+  
+  .stat-label {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+  }
+  
+  /* 卡牌网格 */
+  .cards-grid-section {
+    padding: var(--space-8) 0;
+  }
+  
+  .cards-grid-container {
+    max-width: var(--container-xl);
+    margin: 0 auto;
+    padding: 0 var(--space-4);
+  }
+  
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: var(--space-6);
+  }
+  
+  .card-item {
+    background: var(--gradient-dark);
+    border: var(--border-thin);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: all var(--transition-normal);
+  }
+  
+  .card-item:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-mystical-lg);
+    border-color: rgba(212, 175, 55, 0.4);
+  }
+  
+  .card-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+  }
+  
+  .card-image-wrapper {
+    position: relative;
+    aspect-ratio: 2/3;
+    overflow: hidden;
+  }
+  
+  .card-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--transition-normal);
+  }
+  
+  .card-item:hover .card-image {
+    transform: scale(1.05);
+  }
+  
+  .card-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity var(--transition-normal);
+  }
+  
+  .card-item:hover .card-overlay {
+    opacity: 1;
+  }
+  
+  .card-view {
+    padding: var(--space-2) var(--space-4);
+    background: var(--accent-gold);
+    color: var(--bg-primary);
+    border-radius: var(--radius-md);
+    font-size: var(--text-sm);
+    font-weight: var(--font-medium);
+  }
+  
+  .card-info {
+    padding: var(--space-4);
+  }
+  
+  .card-name {
+    font-size: var(--text-lg);
+    font-weight: var(--font-bold);
+    color: var(--text-primary);
+    margin-bottom: var(--space-1);
+  }
+  
+  .card-name-en {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+    margin-bottom: var(--space-3);
+  }
+  
+  .card-meta {
+    display: flex;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+  }
+  
+  .card-type,
+  .card-suit {
+    display: inline-block;
+    padding: var(--space-1) var(--space-2);
+    background: rgba(212, 175, 55, 0.1);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-radius: var(--radius-full);
+    font-size: var(--text-xs);
+    color: var(--accent-gold);
+  }
+  
+  /* 空状态 */
+  .cards-empty {
+    padding: var(--space-12) 0;
+  }
+  
+  .empty-state {
+    text-align: center;
+  }
+  
+  .empty-state-icon {
+    font-size: 48px;
+    margin-bottom: var(--space-4);
+  }
+  
+  .empty-state-title {
+    font-size: var(--text-xl);
+    font-weight: var(--font-bold);
+    color: var(--text-primary);
+    margin-bottom: var(--space-2);
+  }
+  
+  .empty-state-description {
+    font-size: var(--text-base);
+    color: var(--text-secondary);
+    margin-bottom: var(--space-6);
+  }
+  
+  /* 响应式设计 */
+  @media (max-width: 768px) {
+    .cards-header {
+      padding: var(--space-8) 0;
+    }
+    
+    .cards-title {
+      font-size: var(--text-3xl);
+    }
+    
+    .filters-container {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    
+    .filter-group {
+      width: 100%;
+    }
+    
+    .filter-buttons {
+      flex-wrap: wrap;
+    }
+    
+    .cards-grid {
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: var(--space-4);
+    }
+    
+    .card-name {
+      font-size: var(--text-base);
+    }
+    
+    .card-name-en {
+      font-size: var(--text-xs);
+    }
+  }
+</style>
+
+<script>
+  // 筛选功能
+  const filterButtons = document.querySelectorAll('.filter-btn');
+  const suitFilter = document.getElementById('suit-filter');
+  const cardSearch = document.getElementById('card-search') as HTMLInputElement;
+  const cardsGrid = document.getElementById('cards-grid');
+  const cardsEmpty = document.getElementById('cards-empty');
+  const totalCount = document.getElementById('total-count');
+  const filteredCount = document.getElementById('filtered-count');
+  const clearFiltersBtn = document.getElementById('clear-filters');
+  
+  let currentTypeFilter = 'all';
+  let currentSuitFilter = 'all';
+  let currentSearch = '';
+  
+  // 更新显示
+  function updateDisplay() {
+    const cards = cardsGrid?.querySelectorAll('.card-item');
+    if (!cards) return;
+    
+    let visibleCount = 0;
+    
+    cards.forEach(card => {
+      const type = card.getAttribute('data-type');
+      const suit = card.getAttribute('data-suit');
+      const name = card.getAttribute('data-name') || '';
+      const nameEn = card.getAttribute('data-name-en') || '';
+      
+      const matchesType = currentTypeFilter === 'all' || type === currentTypeFilter;
+      const matchesSuit = currentTypeFilter === 'major' || 
+                         currentSuitFilter === 'all' || 
+                         suit === currentSuitFilter;
+      const matchesSearch = currentSearch === '' || 
+                           name.toLowerCase().includes(currentSearch.toLowerCase()) ||
+                           nameEn.toLowerCase().includes(currentSearch.toLowerCase());
+      
+      if (matchesType && matchesSuit && matchesSearch) {
+        (card as HTMLElement).style.display = '';
+        visibleCount++;
+      } else {
+        (card as HTMLElement).style.display = 'none';
+      }
+    });
+    
+    // 更新统计
+    if (filteredCount) {
+      filteredCount.textContent = visibleCount.toString();
+    }
+    
+    // 显示/隐藏空状态
+    if (cardsEmpty) {
+      cardsEmpty.style.display = visibleCount === 0 ? 'block' : 'none';
+    }
+    if (cardsGrid) {
+      (cardsGrid as HTMLElement).style.display = visibleCount === 0 ? 'none' : 'grid';
+    }
+  }
+  
+  // 类型筛选
+  filterButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const filter = btn.getAttribute('data-filter');
+      const suit = btn.getAttribute('data-suit');
+      
+      if (filter) {
+        // 类型筛选
+        currentTypeFilter = filter;
+        
+        // 更新按钮状态
+        filterButtons.forEach(b => {
+          if (b.getAttribute('data-filter')) {
+            b.classList.remove('active');
+          }
+        });
+        btn.classList.add('active');
+        
+        // 显示/隐藏花色筛选
+        if (suitFilter) {
+          suitFilter.style.display = filter === 'minor' ? 'flex' : 'none';
+        }
+        
+        // 重置花色筛选
+        if (filter !== 'minor') {
+          currentSuitFilter = 'all';
+          filterButtons.forEach(b => {
+            if (b.getAttribute('data-suit')) {
+              b.classList.remove('active');
+            }
+          });
+          const allSuitBtn = document.querySelector('[data-suit="all"]');
+          if (allSuitBtn) {
+            allSuitBtn.classList.add('active');
+          }
+        }
+      } else if (suit) {
+        // 花色筛选
+        currentSuitFilter = suit;
+        
+        // 更新按钮状态
+        filterButtons.forEach(b => {
+          if (b.getAttribute('data-suit')) {
+            b.classList.remove('active');
+          }
+        });
+        btn.classList.add('active');
+      }
+      
+      updateDisplay();
+    });
+  });
+  
+  // 搜索功能
+  if (cardSearch) {
+    cardSearch.addEventListener('input', () => {
+      currentSearch = cardSearch.value;
+      updateDisplay();
+    });
+  }
+  
+  // 清除筛选
+  if (clearFiltersBtn) {
+    clearFiltersBtn.addEventListener('click', () => {
+      currentTypeFilter = 'all';
+      currentSuitFilter = 'all';
+      currentSearch = '';
+      
+      if (cardSearch) {
+        cardSearch.value = '';
+      }
+      
+      // 重置按钮状态
+      filterButtons.forEach(b => {
+        b.classList.remove('active');
+      });
+      
+      const allBtn = document.querySelector('[data-filter="all"]');
+      if (allBtn) {
+        allBtn.classList.add('active');
+      }
+      
+      if (suitFilter) {
+        suitFilter.style.display = 'none';
+      }
+      
+      updateDisplay();
+    });
+  }
+</script>

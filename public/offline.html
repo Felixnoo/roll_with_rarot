@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>离线模式 - 塔罗牌学习平台</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Noto Serif SC', 'STSong', serif;
+      background: #0a0a12;
+      color: #e6e6e6;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    
+    .offline-container {
+      text-align: center;
+      max-width: 400px;
+    }
+    
+    .offline-icon {
+      font-size: 80px;
+      margin-bottom: 24px;
+    }
+    
+    .offline-title {
+      font-size: 32px;
+      font-weight: bold;
+      color: #d4af37;
+      margin-bottom: 16px;
+    }
+    
+    .offline-description {
+      font-size: 16px;
+      color: #b3b3b3;
+      line-height: 1.6;
+      margin-bottom: 32px;
+    }
+    
+    .offline-features {
+      text-align: left;
+      margin-bottom: 32px;
+    }
+    
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+    }
+    
+    .feature-icon {
+      font-size: 24px;
+    }
+    
+    .feature-text {
+      font-size: 14px;
+      color: #b3b3b3;
+    }
+    
+    .retry-btn {
+      display: inline-block;
+      padding: 12px 32px;
+      background: linear-gradient(135deg, #d4af37 0%, #b87333 100%);
+      color: #0a0a12;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .retry-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(212, 175, 55, 0.4);
+    }
+  </style>
+</head>
+<body>
+  <div class="offline-container">
+    <div class="offline-icon">📡</div>
+    <h1 class="offline-title">离线模式</h1>
+    <p class="offline-description">
+      网络连接已断开，但你仍然可以使用部分功能
+    </p>
+    
+    <div class="offline-features">
+      <div class="feature-item">
+        <span class="feature-icon">✅</span>
+        <span class="feature-text">浏览已缓存的课程内容</span>
+      </div>
+      <div class="feature-item">
+        <span class="feature-icon">✅</span>
+        <span class="feature-text">查看已学习的卡牌</span>
+      </div>
+      <div class="feature-item">
+        <span class="feature-icon">✅</span>
+        <span class="feature-text">记录学习笔记（本地保存）</span>
+      </div>
+      <div class="feature-item">
+        <span class="feature-icon">⏳</span>
+        <span class="feature-text">数据将在网络恢复后自动同步</span>
+      </div>
+    </div>
+    
+    <button class="retry-btn" onclick="window.location.reload()">
+      重新连接
+    </button>
+  </div>
+</body>
+</html>

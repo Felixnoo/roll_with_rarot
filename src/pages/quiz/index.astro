@@ -1,0 +1,1194 @@
+---
+/**
+ * 测验页面
+ * 塔罗牌学习平台 - 测验功能
+ * 
+ * @author Tarot Learning Platform
+ * @date 2024-01-01
+ */
+
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout title="测验">
+  <div class="quiz-page">
+    <!-- 页面头部 -->
+    <header class="quiz-header">
+      <div class="quiz-header-container">
+        <h1 class="quiz-title">塔罗牌测验</h1>
+        <p class="quiz-description">
+          通过测验检验你的学习成果，巩固塔罗牌知识
+        </p>
+      </div>
+    </header>
+    
+    <!-- 测验类型选择 -->
+    <section class="quiz-types">
+      <div class="types-container">
+        <h2 class="section-title">选择测验类型</h2>
+        <div class="types-grid">
+          <div class="type-card" data-type="meaning">
+            <div class="type-icon">🃏</div>
+            <h3 class="type-title">牌义匹配</h3>
+            <p class="type-description">
+              匹配卡牌名称与对应的关键词含义
+            </p>
+            <div class="type-meta">
+              <span class="type-questions">10 题</span>
+              <span class="type-difficulty">简单</span>
+            </div>
+            <button class="btn btn-primary type-btn">开始测验</button>
+          </div>
+          
+          <div class="type-card" data-type="identification">
+            <div class="type-icon">👁️</div>
+            <h3 class="type-title">看图识牌</h3>
+            <p class="type-description">
+              通过卡牌图片识别卡牌名称
+            </p>
+            <div class="type-meta">
+              <span class="type-questions">10 题</span>
+              <span class="type-difficulty">中等</span>
+            </div>
+            <button class="btn btn-primary type-btn">开始测验</button>
+          </div>
+          
+          <div class="type-card" data-type="scenario">
+            <div class="type-icon">🎯</div>
+            <h3 class="type-title">情境选择</h3>
+            <p class="type-description">
+              根据情境选择最合适的卡牌解读
+            </p>
+            <div class="type-meta">
+              <span class="type-questions">10 题</span>
+              <span class="type-difficulty">困难</span>
+            </div>
+            <button class="btn btn-primary type-btn">开始测验</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- 测验区域 -->
+    <section class="quiz-area" id="quiz-area" style="display: none;">
+      <div class="quiz-container">
+        <!-- 测验头部 -->
+        <div class="quiz-header">
+          <div class="quiz-progress">
+            <div class="quiz-progress-info">
+              <span class="quiz-progress-current">第 <span id="current-question">1</span> 题</span>
+              <span class="quiz-progress-total">共 <span id="total-questions">10</span> 题</span>
+            </div>
+            <div class="quiz-progress-bar">
+              <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+            </div>
+          </div>
+          
+          <div class="quiz-score">
+            <span class="quiz-score-label">得分</span>
+            <span class="quiz-score-value" id="quiz-score">0</span>
+          </div>
+          
+          <button class="btn btn-ghost quiz-quit" id="quiz-quit">
+            退出测验
+          </button>
+        </div>
+        
+        <!-- 问题区域 -->
+        <div class="quiz-question" id="quiz-question">
+          <div class="question-content" id="question-content">
+            <!-- 问题内容将通过 JavaScript 动态填充 -->
+          </div>
+          
+          <div class="question-options" id="question-options">
+            <!-- 选项将通过 JavaScript 动态填充 -->
+          </div>
+        </div>
+        
+        <!-- 反馈区域 -->
+        <div class="quiz-feedback" id="quiz-feedback" style="display: none;">
+          <div class="feedback-icon" id="feedback-icon"></div>
+          <div class="feedback-text" id="feedback-text"></div>
+          <div class="feedback-explanation" id="feedback-explanation"></div>
+          <button class="btn btn-primary feedback-next" id="feedback-next">
+            下一题
+          </button>
+        </div>
+      </div>
+    </section>
+    
+    <!-- 测验结果 -->
+    <section class="quiz-results" id="quiz-results" style="display: none;">
+      <div class="results-container">
+        <div class="results-header">
+          <div class="results-icon">🎉</div>
+          <h2 class="results-title">测验完成！</h2>
+          <p class="results-subtitle">你做得很好！</p>
+        </div>
+        
+        <div class="results-stats">
+          <div class="result-stat">
+            <span class="stat-number" id="result-score">0</span>
+            <span class="stat-label">得分</span>
+          </div>
+          <div class="result-stat">
+            <span class="stat-number" id="result-correct">0</span>
+            <span class="stat-label">正确</span>
+          </div>
+          <div class="result-stat">
+            <span class="stat-number" id="result-wrong">0</span>
+            <span class="stat-label">错误</span>
+          </div>
+          <div class="result-stat">
+            <span class="stat-number" id="result-accuracy">0%</span>
+            <span class="stat-label">正确率</span>
+          </div>
+        </div>
+        
+        <div class="results-details" id="results-details">
+          <!-- 详细结果将通过 JavaScript 动态填充 -->
+        </div>
+        
+        <div class="results-actions">
+          <button class="btn btn-secondary" id="retry-btn">
+            <span>🔄</span>
+            <span>重新测验</span>
+          </button>
+          <button class="btn btn-primary" id="new-type-btn">
+            <span>📋</span>
+            <span>选择其他类型</span>
+          </button>
+        </div>
+      </div>
+    </section>
+    
+    <!-- 测验统计 -->
+    <section class="quiz-stats">
+      <div class="stats-container">
+        <h2 class="section-title">测验统计</h2>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">📊</div>
+            <div class="stat-number" id="total-quizzes">0</div>
+            <div class="stat-label">总测验次数</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">✅</div>
+            <div class="stat-number" id="total-correct">0</div>
+            <div class="stat-label">总正确数</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">📈</div>
+            <div class="stat-number" id="average-accuracy">0%</div>
+            <div class="stat-label">平均正确率</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">🔥</div>
+            <div class="stat-number" id="streak-days">0</div>
+            <div class="stat-label">连续测验天数</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</Layout>
+
+<style>
+  /* 页面样式 */
+  .quiz-page {
+    min-height: 100vh;
+  }
+  
+  /* 页面头部 */
+  .quiz-header {
+    background: var(--gradient-radial);
+    padding: var(--space-12) 0;
+    text-align: center;
+  }
+  
+  .quiz-header-container {
+    max-width: var(--container-xl);
+    margin: 0 auto;
+    padding: 0 var(--space-4);
+  }
+  
+  .quiz-title {
+    font-size: var(--text-4xl);
+    font-weight: var(--font-bold);
+    color: var(--accent-gold);
+    margin-bottom: var(--space-4);
+  }
+  
+  .quiz-description {
+    font-size: var(--text-lg);
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  
+  /* 测验类型选择 */
+  .quiz-types {
+    padding: var(--space-12) 0;
+  }
+  
+  .types-container {
+    max-width: var(--container-xl);
+    margin: 0 auto;
+    padding: 0 var(--space-4);
+  }
+  
+  .section-title {
+    font-size: var(--text-3xl);
+    font-weight: var(--font-bold);
+    color: var(--accent-gold);
+    text-align: center;
+    margin-bottom: var(--space-8);
+  }
+  
+  .types-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-6);
+  }
+  
+  .type-card {
+    background: var(--gradient-dark);
+    border: var(--border-thin);
+    border-radius: var(--radius-lg);
+    padding: var(--space-8);
+    text-align: center;
+    transition: all var(--transition-normal);
+  }
+  
+  .type-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-mystical-lg);
+    border-color: rgba(212, 175, 55, 0.4);
+  }
+  
+  .type-icon {
+    font-size: 48px;
+    margin-bottom: var(--space-4);
+  }
+  
+  .type-title {
+    font-size: var(--text-xl);
+    font-weight: var(--font-bold);
+    color: var(--text-primary);
+    margin-bottom: var(--space-3);
+  }
+  
+  .type-description {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    margin-bottom: var(--space-4);
+    line-height: var(--leading-relaxed);
+  }
+  
+  .type-meta {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-4);
+    margin-bottom: var(--space-6);
+  }
+  
+  .type-questions,
+  .type-difficulty {
+    display: inline-block;
+    padding: var(--space-1) var(--space-3);
+    background: rgba(212, 175, 55, 0.1);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-radius: var(--radius-full);
+    font-size: var(--text-xs);
+    color: var(--accent-gold);
+  }
+  
+  .type-btn {
+    width: 100%;
+  }
+  
+  /* 测验区域 */
+  .quiz-area {
+    padding: var(--space-8) 0;
+  }
+  
+  .quiz-container {
+    max-width: var(--container-lg);
+    margin: 0 auto;
+    padding: 0 var(--space-4);
+  }
+  
+  .quiz-header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+    margin-bottom: var(--space-8);
+    padding-bottom: var(--space-4);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+  }
+  
+  .quiz-progress {
+    flex: 1;
+  }
+  
+  .quiz-progress-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: var(--space-2);
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+  }
+  
+  .quiz-progress-bar {
+    height: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+  }
+  
+  .quiz-progress-fill {
+    height: 100%;
+    background: var(--gradient-gold);
+    border-radius: var(--radius-full);
+    transition: width var(--transition-slow);
+  }
+  
+  .quiz-score {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-1);
+  }
+  
+  .quiz-score-label {
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+  }
+  
+  .quiz-score-value {
+    font-size: var(--text-2xl);
+    font-weight: var(--font-bold);
+    color: var(--accent-gold);
+  }
+  
+  .quiz-quit {
+    flex-shrink: 0;
+  }
+  
+  /* 问题区域 */
+  .quiz-question {
+    background: var(--gradient-dark);
+    border: var(--border-thin);
+    border-radius: var(--radius-lg);
+    padding: var(--space-8);
+    margin-bottom: var(--space-6);
+  }
+  
+  .question-content {
+    margin-bottom: var(--space-6);
+  }
+  
+  .question-text {
+    font-size: var(--text-lg);
+    color: var(--text-primary);
+    line-height: var(--leading-relaxed);
+    margin-bottom: var(--space-4);
+  }
+  
+  .question-image {
+    max-width: 300px;
+    margin: 0 auto;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-mystical);
+  }
+  
+  .question-options {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+  
+  .option-btn {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    padding: var(--space-4);
+    background: var(--bg-tertiary);
+    border: var(--border-thin);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    text-align: left;
+  }
+  
+  .option-btn:hover {
+    background: rgba(212, 175, 55, 0.1);
+    border-color: var(--accent-gold);
+  }
+  
+  .option-btn.correct {
+    background: rgba(45, 90, 39, 0.2);
+    border-color: var(--success);
+  }
+  
+  .option-btn.wrong {
+    background: rgba(139, 0, 0, 0.2);
+    border-color: var(--error);
+  }
+  
+  .option-letter {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(212, 175, 55, 0.1);
+    border-radius: var(--radius-full);
+    font-size: var(--text-sm);
+    font-weight: var(--font-bold);
+    color: var(--accent-gold);
+    flex-shrink: 0;
+  }
+  
+  .option-text {
+    flex: 1;
+    font-size: var(--text-base);
+    color: var(--text-secondary);
+  }
+  
+  /* 反馈区域 */
+  .quiz-feedback {
+    background: var(--gradient-dark);
+    border: var(--border-thin);
+    border-radius: var(--radius-lg);
+    padding: var(--space-8);
+    text-align: center;
+  }
+  
+  .feedback-icon {
+    font-size: 48px;
+    margin-bottom: var(--space-4);
+  }
+  
+  .feedback-text {
+    font-size: var(--text-xl);
+    font-weight: var(--font-bold);
+    color: var(--text-primary);
+    margin-bottom: var(--space-4);
+  }
+  
+  .feedback-explanation {
+    font-size: var(--text-base);
+    color: var(--text-secondary);
+    margin-bottom: var(--space-6);
+    line-height: var(--leading-relaxed);
+  }
+  
+  .feedback-next {
+    min-width: 200px;
+  }
+  
+  /* 测验结果 */
+  .quiz-results {
+    padding: var(--space-12) 0;
+  }
+  
+  .results-container {
+    max-width: var(--container-lg);
+    margin: 0 auto;
+    padding: 0 var(--space-4);
+    text-align: center;
+  }
+  
+  .results-header {
+    margin-bottom: var(--space-8);
+  }
+  
+  .results-icon {
+    font-size: 64px;
+    margin-bottom: var(--space-4);
+  }
+  
+  .results-title {
+    font-size: var(--text-3xl);
+    font-weight: var(--font-bold);
+    color: var(--accent-gold);
+    margin-bottom: var(--space-2);
+  }
+  
+  .results-subtitle {
+    font-size: var(--text-lg);
+    color: var(--text-secondary);
+  }
+  
+  .results-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-6);
+    margin-bottom: var(--space-8);
+  }
+  
+  .result-stat {
+    background: var(--gradient-dark);
+    border: var(--border-thin);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+  }
+  
+  .stat-number {
+    font-size: var(--text-3xl);
+    font-weight: var(--font-bold);
+    color: var(--accent-gold);
+    margin-bottom: var(--space-2);
+  }
+  
+  .stat-label {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+  }
+  
+  .results-details {
+    margin-bottom: var(--space-8);
+    text-align: left;
+  }
+  
+  .results-actions {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-4);
+  }
+  
+  /* 测验统计 */
+  .quiz-stats {
+    background: var(--bg-secondary);
+    padding: var(--space-12) 0;
+  }
+  
+  .stats-container {
+    max-width: var(--container-xl);
+    margin: 0 auto;
+    padding: 0 var(--space-4);
+  }
+  
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-6);
+  }
+  
+  .stat-card {
+    background: var(--bg-tertiary);
+    border: var(--border-thin);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+    text-align: center;
+  }
+  
+  .stat-icon {
+    font-size: 32px;
+    margin-bottom: var(--space-4);
+  }
+  
+  /* 响应式设计 */
+  @media (max-width: 1024px) {
+    .types-grid {
+      grid-template-columns: 1fr;
+    }
+    
+    .results-stats {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .stats-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .quiz-header {
+      padding: var(--space-8) 0;
+    }
+    
+    .quiz-title {
+      font-size: var(--text-3xl);
+    }
+    
+    .quiz-header {
+      flex-wrap: wrap;
+      gap: var(--space-4);
+    }
+    
+    .quiz-progress {
+      flex-basis: 100%;
+      order: 1;
+    }
+    
+    .quiz-score {
+      order: 2;
+    }
+    
+    .quiz-quit {
+      order: 3;
+    }
+    
+    .results-stats {
+      grid-template-columns: 1fr;
+    }
+    
+    .results-actions {
+      flex-direction: column;
+    }
+    
+    .stats-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  // 测验数据
+  const quizData = {
+    meaning: [
+      {
+        question: '愚者牌通常代表什么含义？',
+        options: ['新开始和冒险', '结束和完成', '冲突和挑战', '稳定和安全'],
+        correct: 0,
+        explanation: '愚者牌代表新的开始、冒险精神和无限的可能性。它象征着纯真的心灵和对未知的勇敢探索。'
+      },
+      {
+        question: '女祭司牌与哪个元素相关？',
+        options: ['火', '水', '风', '土'],
+        correct: 1,
+        explanation: '女祭司牌与水元素相关，代表着直觉、神秘和内在智慧。'
+      },
+      {
+        question: '死神牌通常代表什么？',
+        options: ['物理死亡', '转变和重生', '坏运气', '冲突'],
+        correct: 1,
+        explanation: '死神牌象征着转变和重生，代表着结束旧的阶段，迎接新的开始。它不是指物理死亡。'
+      },
+      {
+        question: '圣杯花色与哪个元素相关？',
+        options: ['火', '水', '风', '土'],
+        correct: 1,
+        explanation: '圣杯花色与水元素相关，代表情感、直觉和关系。'
+      },
+      {
+        question: '权杖花色通常代表什么？',
+        options: ['情感和关系', '思想和沟通', '热情和行动', '物质和稳定'],
+        correct: 2,
+        explanation: '权杖花色与火元素相关，代表热情、行动和创造力。'
+      },
+      {
+        question: '塔牌通常预示着什么？',
+        options: ['稳定和安全', '突然的变化和觉醒', '新的开始', '情感满足'],
+        correct: 1,
+        explanation: '塔牌象征着突然的变化和觉醒，代表着旧结构的崩塌和真相的揭示。'
+      },
+      {
+        question: '星星牌代表什么？',
+        options: ['希望和灵感', '恐惧和不确定', '冲突和挑战', '物质成功'],
+        correct: 0,
+        explanation: '星星牌象征着希望和灵感，代表着在黑暗中找到光明，保持信仰和希望。'
+      },
+      {
+        question: '宝剑花色与哪个元素相关？',
+        options: ['火', '水', '风', '土'],
+        correct: 2,
+        explanation: '宝剑花色与风元素相关，代表思想、沟通和冲突。'
+      },
+      {
+        question: '星币花色通常代表什么？',
+        options: ['情感和关系', '思想和沟通', '热情和行动', '物质和稳定'],
+        correct: 3,
+        explanation: '星币花色与土元素相关，代表物质、稳定和实用。'
+      },
+      {
+        question: '世界牌通常代表什么？',
+        options: ['新的开始', '旅程中的挑战', '完成和圆满', '情感困扰'],
+        correct: 2,
+        explanation: '世界牌象征着完成和圆满，代表着一个周期的结束和新旅程的开始。'
+      }
+    ],
+    identification: [
+      {
+        question: '这是哪张牌？',
+        image: '/assets/images/tarot_cards/major_0.jpg',
+        options: ['愚者', '魔术师', '女祭司', '女皇'],
+        correct: 0,
+        explanation: '这是愚者牌，编号为0，是大阿尔卡纳的第一张牌。'
+      },
+      {
+        question: '这是哪张牌？',
+        image: '/assets/images/tarot_cards/major_1.jpg',
+        options: ['愚者', '魔术师', '女祭司', '女皇'],
+        correct: 1,
+        explanation: '这是魔术师牌，编号为1，代表创造力和意志力。'
+      },
+      {
+        question: '这是哪张牌？',
+        image: '/assets/images/tarot_cards/major_2.jpg',
+        options: ['愚者', '魔术师', '女祭司', '女皇'],
+        correct: 2,
+        explanation: '这是女祭司牌，编号为2，代表直觉和内在智慧。'
+      },
+      {
+        question: '这是哪张牌？',
+        image: '/assets/images/tarot_cards/major_3.jpg',
+        options: ['愚者', '魔术师', '女祭司', '女皇'],
+        correct: 3,
+        explanation: '这是女皇牌，编号为3，代表丰饶和母性。'
+      },
+      {
+        question: '这是哪张牌？',
+        image: '/assets/images/tarot_cards/major_10.jpg',
+        options: ['正义', '命运之轮', '力量', '隐士'],
+        correct: 1,
+        explanation: '这是命运之轮牌，编号为10，代表命运和变化。'
+      },
+      {
+        question: '这是哪张牌？',
+        image: '/assets/images/tarot_cards/major_13.jpg',
+        options: ['倒吊人', '死神', '节制', '恶魔'],
+        correct: 1,
+        explanation: '这是死神牌，编号为13，代表转变和重生。'
+      },
+      {
+        question: '这是哪张牌？',
+        image: '/assets/images/tarot_cards/major_17.jpg',
+        options: ['月亮', '太阳', '星星', '审判'],
+        correct: 2,
+        explanation: '这是星星牌，编号为17，代表希望和灵感。'
+      },
+      {
+        question: '这是哪张牌？',
+        image: '/assets/images/tarot_cards/major_19.jpg',
+        options: ['月亮', '太阳', '星星', '审判'],
+        correct: 1,
+        explanation: '这是太阳牌，编号为19，代表成功和快乐。'
+      },
+      {
+        question: '这是哪张牌？',
+        image: '/assets/images/tarot_cards/cups_1.jpg',
+        options: ['圣杯一', '圣杯二', '圣杯三', '圣杯四'],
+        correct: 0,
+        explanation: '这是圣杯一，代表新的情感开始和创意的涌现。'
+      },
+      {
+        question: '这是哪张牌？',
+        image: '/assets/images/tarot_cards/wands_1.jpg',
+        options: ['权杖一', '权杖二', '权杖三', '权杖四'],
+        correct: 0,
+        explanation: '这是权杖一，代表灵感和新的开始。'
+      }
+    ],
+    scenario: [
+      {
+        question: '小明想要开始一个新的项目，但感到有些犹豫。哪张牌最能代表他现在的情况？',
+        options: ['愚者', '魔术师', '女祭司', '皇帝'],
+        correct: 0,
+        explanation: '愚者牌代表新的开始和冒险精神，最能代表小明想要开始新项目但又有些犹豫的情况。'
+      },
+      {
+        question: '小红正在经历一段感情的结束，感到非常伤心。哪张牌最能代表她的情况？',
+        options: ['恋人', '死神', '宝剑三', '圣杯五'],
+        correct: 3,
+        explanation: '圣杯五代表失落和悲伤，最能代表小红经历感情结束的伤心情绪。'
+      },
+      {
+        question: '小李在工作中遇到了很大的挑战，需要坚持下去。哪张牌最能给他鼓励？',
+        options: ['力量', '战车', '权杖七', '星币八'],
+        correct: 2,
+        explanation: '权杖七代表防御和坚持，最能鼓励小李在面对工作挑战时保持立场。'
+      },
+      {
+        question: '小王想要深入了解自己的内心，寻找答案。哪张牌最能指导他？',
+        options: ['女祭司', '隐士', '月亮', '星星'],
+        correct: 1,
+        explanation: '隐士代表内省和寻求智慧，最能指导小王深入了解自己的内心。'
+      },
+      {
+        question: '小张正在考虑是否要接受一个新的工作机会。哪张牌最能帮助他做决定？',
+        options: ['恋人', '命运之轮', '正义', '节制'],
+        correct: 2,
+        explanation: '正义牌代表平衡和公正，最能帮助小张在做决定时考虑各个方面的因素。'
+      },
+      {
+        question: '小陈感到自己的生活失去了方向，需要找到新的目标。哪张牌最能代表他需要的能量？',
+        options: ['魔术师', '星星', '太阳', '世界'],
+        correct: 1,
+        explanation: '星星牌代表希望和灵感，最能代表小陈需要找到新的方向和目标的能量。'
+      },
+      {
+        question: '小刘想要改善与家人的关系，需要更多的理解和包容。哪张牌最能指导他？',
+        options: ['女皇', '圣杯王后', '圣杯十', '权杖王后'],
+        correct: 2,
+        explanation: '圣杯十代表幸福和家庭的和谐，最能指导小刘改善与家人的关系。'
+      },
+      {
+        question: '小赵想要在事业上取得更大的成功，需要更多的行动力。哪张牌最能代表他需要的能量？',
+        options: ['皇帝', '战车', '权杖国王', '星币国王'],
+        correct: 1,
+        explanation: '战车牌代表意志力和胜利，最能代表小赵需要在事业上取得成功的行动力。'
+      },
+      {
+        question: '小钱感到压力很大，需要放松和休息。哪张牌最能代表他需要的状态？',
+        options: ['隐士', '宝剑四', '节制', '圣杯四'],
+        correct: 1,
+        explanation: '宝剑四代表休息和恢复，最能代表小钱需要放松和休息的状态。'
+      },
+      {
+        question: '小孙想要学习新的技能，提升自己。哪张牌最能代表他需要的能量？',
+        options: ['魔术师', '宝剑侍从', '星币侍从', '权杖侍从'],
+        correct: 2,
+        explanation: '星币侍从代表学习和新技能，最能代表小孙想要学习新技能、提升自己的能量。'
+      }
+    ]
+  };
+  
+  // DOM 元素
+  const quizArea = document.getElementById('quiz-area');
+  const quizResults = document.getElementById('quiz-results');
+  const quizTypesSection = document.querySelector('.quiz-types');
+  const typeCards = document.querySelectorAll('.type-card');
+  const questionContent = document.getElementById('question-content');
+  const questionOptions = document.getElementById('question-options');
+  const currentQuestionSpan = document.getElementById('current-question');
+  const totalQuestionsSpan = document.getElementById('total-questions');
+  const quizProgressFill = document.getElementById('quiz-progress-fill');
+  const quizScoreSpan = document.getElementById('quiz-score');
+  const quizFeedback = document.getElementById('quiz-feedback');
+  const feedbackIcon = document.getElementById('feedback-icon');
+  const feedbackText = document.getElementById('feedback-text');
+  const feedbackExplanation = document.getElementById('feedback-explanation');
+  const feedbackNext = document.getElementById('feedback-next');
+  const quizQuit = document.getElementById('quiz-quit');
+  const resultScore = document.getElementById('result-score');
+  const resultCorrect = document.getElementById('result-correct');
+  const resultWrong = document.getElementById('result-wrong');
+  const resultAccuracy = document.getElementById('result-accuracy');
+  const resultsDetails = document.getElementById('results-details');
+  const retryBtn = document.getElementById('retry-btn');
+  const newTypeBtn = document.getElementById('new-type-btn');
+  
+  // 测验状态
+  let currentType = '';
+  let currentQuestions: any[] = [];
+  let currentIndex = 0;
+  let score = 0;
+  let correctCount = 0;
+  let wrongCount = 0;
+  let answers: any[] = [];
+  
+  // 开始测验
+  function startQuiz(type: string) {
+    currentType = type;
+    currentQuestions = [...quizData[type as keyof typeof quizData]];
+    currentIndex = 0;
+    score = 0;
+    correctCount = 0;
+    wrongCount = 0;
+    answers = [];
+    
+    // 随机打乱题目
+    currentQuestions.sort(() => Math.random() - 0.5);
+    
+    // 只取前10题
+    currentQuestions = currentQuestions.slice(0, 10);
+    
+    // 显示测验区域
+    if (quizTypesSection) {
+      (quizTypesSection as HTMLElement).style.display = 'none';
+    }
+    if (quizArea) {
+      quizArea.style.display = 'block';
+    }
+    if (quizResults) {
+      quizResults.style.display = 'none';
+    }
+    
+    // 更新总题数
+    if (totalQuestionsSpan) {
+      totalQuestionsSpan.textContent = currentQuestions.length.toString();
+    }
+    
+    // 显示第一题
+    showQuestion();
+  }
+  
+  // 显示问题
+  function showQuestion() {
+    const question = currentQuestions[currentIndex];
+    
+    // 更新进度
+    if (currentQuestionSpan) {
+      currentQuestionSpan.textContent = (currentIndex + 1).toString();
+    }
+    if (quizProgressFill) {
+      quizProgressFill.style.width = `${((currentIndex + 1) / currentQuestions.length) * 100}%`;
+    }
+    
+    // 隐藏反馈
+    if (quizFeedback) {
+      quizFeedback.style.display = 'none';
+    }
+    
+    // 更新问题内容
+    if (questionContent) {
+      if (currentType === 'identification' && question.image) {
+        questionContent.innerHTML = `
+          <p class="question-text">${question.question}</p>
+          <img src="${question.image}" alt="卡牌图片" class="question-image" />
+        `;
+      } else {
+        questionContent.innerHTML = `
+          <p class="question-text">${question.question}</p>
+        `;
+      }
+    }
+    
+    // 更新选项
+    if (questionOptions) {
+      const letters = ['A', 'B', 'C', 'D'];
+      questionOptions.innerHTML = question.options
+        .map((option: string, index: number) => `
+          <button class="option-btn" data-index="${index}">
+            <span class="option-letter">${letters[index]}</span>
+            <span class="option-text">${option}</span>
+          </button>
+        `)
+        .join('');
+      
+      // 添加选项点击事件
+      const optionBtns = questionOptions.querySelectorAll('.option-btn');
+      optionBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const selectedIndex = parseInt(btn.getAttribute('data-index') || '0');
+          checkAnswer(selectedIndex);
+        });
+      });
+    }
+  }
+  
+  // 检查答案
+  function checkAnswer(selectedIndex: number) {
+    const question = currentQuestions[currentIndex];
+    const isCorrect = selectedIndex === question.correct;
+    
+    // 禁用所有选项
+    const optionBtns = questionOptions?.querySelectorAll('.option-btn');
+    optionBtns?.forEach(btn => {
+      (btn as HTMLButtonElement).disabled = true;
+      const index = parseInt(btn.getAttribute('data-index') || '0');
+      if (index === question.correct) {
+        btn.classList.add('correct');
+      } else if (index === selectedIndex && !isCorrect) {
+        btn.classList.add('wrong');
+      }
+    });
+    
+    // 更新分数
+    if (isCorrect) {
+      score += 10;
+      correctCount++;
+    } else {
+      wrongCount++;
+    }
+    
+    // 记录答案
+    answers.push({
+      question: question.question,
+      selected: selectedIndex,
+      correct: question.correct,
+      isCorrect: isCorrect
+    });
+    
+    // 更新分数显示
+    if (quizScoreSpan) {
+      quizScoreSpan.textContent = score.toString();
+    }
+    
+    // 显示反馈
+    showFeedback(isCorrect, question.explanation);
+  }
+  
+  // 显示反馈
+  function showFeedback(isCorrect: boolean, explanation: string) {
+    if (quizFeedback) {
+      quizFeedback.style.display = 'block';
+    }
+    
+    if (feedbackIcon) {
+      feedbackIcon.textContent = isCorrect ? '✅' : '❌';
+    }
+    
+    if (feedbackText) {
+      feedbackText.textContent = isCorrect ? '回答正确！' : '回答错误';
+      feedbackText.style.color = isCorrect ? 'var(--success)' : 'var(--error)';
+    }
+    
+    if (feedbackExplanation) {
+      feedbackExplanation.textContent = explanation;
+    }
+  }
+  
+  // 下一题
+  function nextQuestion() {
+    currentIndex++;
+    
+    if (currentIndex >= currentQuestions.length) {
+      showResults();
+    } else {
+      showQuestion();
+    }
+  }
+  
+  // 显示结果
+  function showResults() {
+    if (quizArea) {
+      quizArea.style.display = 'none';
+    }
+    if (quizResults) {
+      quizResults.style.display = 'block';
+    }
+    
+    const accuracy = Math.round((correctCount / currentQuestions.length) * 100);
+    
+    if (resultScore) {
+      resultScore.textContent = score.toString();
+    }
+    if (resultCorrect) {
+      resultCorrect.textContent = correctCount.toString();
+    }
+    if (resultWrong) {
+      resultWrong.textContent = wrongCount.toString();
+    }
+    if (resultAccuracy) {
+      resultAccuracy.textContent = `${accuracy}%`;
+    }
+    
+    // 显示详细结果
+    if (resultsDetails) {
+      resultsDetails.innerHTML = `
+        <h3 class="section-title">详细结果</h3>
+        <div class="details-list">
+          ${answers.map((answer, index) => `
+            <div class="detail-item ${answer.isCorrect ? 'correct' : 'wrong'}">
+              <span class="detail-number">${index + 1}</span>
+              <span class="detail-result">${answer.isCorrect ? '✅' : '❌'}</span>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+    
+    // 保存测验记录
+    saveQuizRecord();
+  }
+  
+  // 保存测验记录
+  function saveQuizRecord() {
+    const records = JSON.parse(localStorage.getItem('quiz-records') || '[]');
+    records.push({
+      type: currentType,
+      score: score,
+      correct: correctCount,
+      wrong: wrongCount,
+      accuracy: Math.round((correctCount / currentQuestions.length) * 100),
+      timestamp: Date.now()
+    });
+    localStorage.setItem('quiz-records', JSON.stringify(records));
+    
+    // 更新统计显示
+    updateStatsDisplay();
+  }
+  
+  // 更新统计显示
+  function updateStatsDisplay() {
+    const records = JSON.parse(localStorage.getItem('quiz-records') || '[]');
+    
+    const totalQuizzes = records.length;
+    const totalCorrect = records.reduce((sum: number, r: any) => sum + r.correct, 0);
+    const totalQuestions = records.reduce((sum: number, r: any) => sum + r.correct + r.wrong, 0);
+    const averageAccuracy = totalQuestions > 0 ? Math.round((totalCorrect / totalQuestions) * 100) : 0;
+    
+    // 计算连续测验天数
+    const today = new Date().toISOString().split('T')[0];
+    const uniqueDays = [...new Set(records.map((r: any) => new Date(r.timestamp).toISOString().split('T')[0]))];
+    let streakDays = 0;
+    let currentDate = new Date(today);
+    
+    while (uniqueDays.includes(currentDate.toISOString().split('T')[0])) {
+      streakDays++;
+      currentDate.setDate(currentDate.getDate() - 1);
+    }
+    
+    // 更新显示
+    const totalQuizzesEl = document.getElementById('total-quizzes');
+    const totalCorrectEl = document.getElementById('total-correct');
+    const averageAccuracyEl = document.getElementById('average-accuracy');
+    const streakDaysEl = document.getElementById('streak-days');
+    
+    if (totalQuizzesEl) totalQuizzesEl.textContent = totalQuizzes.toString();
+    if (totalCorrectEl) totalCorrectEl.textContent = totalCorrect.toString();
+    if (averageAccuracyEl) averageAccuracyEl.textContent = `${averageAccuracy}%`;
+    if (streakDaysEl) streakDaysEl.textContent = streakDays.toString();
+  }
+  
+  // 重新测验
+  function retryQuiz() {
+    startQuiz(currentType);
+  }
+  
+  // 选择新类型
+  function selectNewType() {
+    if (quizTypesSection) {
+      (quizTypesSection as HTMLElement).style.display = 'block';
+    }
+    if (quizArea) {
+      quizArea.style.display = 'none';
+    }
+    if (quizResults) {
+      quizResults.style.display = 'none';
+    }
+  }
+  
+  // 退出测验
+  function quitQuiz() {
+    if (confirm('确定要退出测验吗？当前进度将丢失。')) {
+      selectNewType();
+    }
+  }
+  
+  // 事件监听
+  typeCards.forEach(card => {
+    const btn = card.querySelector('.type-btn');
+    if (btn) {
+      btn.addEventListener('click', () => {
+        const type = card.getAttribute('data-type');
+        if (type) {
+          startQuiz(type);
+        }
+      });
+    }
+  });
+  
+  if (feedbackNext) {
+    feedbackNext.addEventListener('click', nextQuestion);
+  }
+  
+  if (quizQuit) {
+    quizQuit.addEventListener('click', quitQuiz);
+  }
+  
+  if (retryBtn) {
+    retryBtn.addEventListener('click', retryQuiz);
+  }
+  
+  if (newTypeBtn) {
+    newTypeBtn.addEventListener('click', selectNewType);
+  }
+  
+  // 初始化
+  updateStatsDisplay();
+</script>

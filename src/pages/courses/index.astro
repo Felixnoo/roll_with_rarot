@@ -1,0 +1,499 @@
+---
+/**
+ * 课程列表页面
+ * 塔罗牌学习平台 - 课程模块和课程列表
+ * 
+ * @author Tarot Learning Platform
+ * @date 2024-01-01
+ */
+
+import Layout from '../../layouts/Layout.astro';
+import { modules, getTotalLessons } from '../../data/courses';
+---
+
+<Layout title="课程">
+  <div class="courses-page">
+    <!-- 页面头部 -->
+    <header class="courses-header">
+      <div class="courses-header-container">
+        <h1 class="courses-title">课程体系</h1>
+        <p class="courses-description">
+          从零基础到独立解读，通过{getTotalLessons()}节精心设计的课程，开启你的塔罗牌学习之旅
+        </p>
+        
+        <!-- 学习统计 -->
+        <div class="courses-stats">
+          <div class="stat-item">
+            <span class="stat-number">7</span>
+            <span class="stat-label">个模块</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-number">{getTotalLessons()}</span>
+            <span class="stat-label">节课程</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-number">0</span>
+            <span class="stat-label">已完成</span>
+          </div>
+        </div>
+      </div>
+    </header>
+    
+    <!-- 课程模块列表 -->
+    <section class="courses-modules">
+      <div class="modules-container">
+        {modules.map((module) => (
+          <div class="module-card">
+            <div class="module-header">
+              <div class="module-number">{module.id}</div>
+              <div class="module-info">
+                <h2 class="module-title">{module.title}</h2>
+                <p class="module-subtitle">{module.titleEn}</p>
+              </div>
+              <div class="module-meta">
+                <span class="module-lessons-count">
+                  {module.lessons.length} 节课
+                </span>
+              </div>
+            </div>
+            
+            <p class="module-description">{module.description}</p>
+            
+            <!-- 课程列表 -->
+            <div class="module-lessons">
+              {module.lessons.map((lesson) => (
+                <a href={`/courses/${lesson.id}`} class="lesson-item">
+                  <div class="lesson-number">{lesson.lessonId}</div>
+                  <div class="lesson-info">
+                    <h3 class="lesson-title">{lesson.title}</h3>
+                    <p class="lesson-subtitle">{lesson.titleEn}</p>
+                    <p class="lesson-description">{lesson.description}</p>
+                  </div>
+                  <div class="lesson-meta">
+                    <span class="lesson-duration">{lesson.duration} 分钟</span>
+                    <span class="lesson-status">未开始</span>
+                  </div>
+                  <div class="lesson-arrow">→</div>
+                </a>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+    
+    <!-- 学习建议 -->
+    <section class="courses-tips">
+      <div class="tips-container">
+        <h2 class="section-title">学习建议</h2>
+        <div class="tips-grid">
+          <div class="tip-card">
+            <div class="tip-icon">📖</div>
+            <h3 class="tip-title">循序渐进</h3>
+            <p class="tip-description">
+              按照课程顺序学习，不要跳过基础课程。每个模块都建立在前一个模块的基础上。
+            </p>
+          </div>
+          
+          <div class="tip-card">
+            <div class="tip-icon">🎯</div>
+            <h3 class="tip-title">每日练习</h3>
+            <p class="tip-description">
+              每天花15-30分钟学习和练习。 consistency 比长时间学习更重要。
+            </p>
+          </div>
+          
+          <div class="tip-card">
+            <div class="tip-icon">📝</div>
+            <h3 class="tip-title">记录笔记</h3>
+            <p class="tip-description">
+              记录你的学习心得和解读经验。这将帮助你建立个人的塔罗牌理解体系。
+            </p>
+          </div>
+          
+          <div class="tip-card">
+            <div class="tip-icon">🃏</div>
+            <h3 class="tip-title">实践应用</h3>
+            <p class="tip-description">
+              将学到的知识应用到实际解读中。理论结合实践才能真正掌握塔罗牌。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</Layout>
+
+<style>
+  /* 页面样式 */
+  .courses-page {
+    min-height: 100vh;
+  }
+  
+  /* 页面头部 */
+  .courses-header {
+    background: var(--gradient-radial);
+    padding: var(--space-16) 0;
+    text-align: center;
+  }
+  
+  .courses-header-container {
+    max-width: var(--container-xl);
+    margin: 0 auto;
+    padding: 0 var(--space-4);
+  }
+  
+  .courses-title {
+    font-size: var(--text-5xl);
+    font-weight: var(--font-bold);
+    color: var(--accent-gold);
+    margin-bottom: var(--space-4);
+  }
+  
+  .courses-description {
+    font-size: var(--text-lg);
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin: 0 auto var(--space-8);
+  }
+  
+  .courses-stats {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-6);
+  }
+  
+  .stat-item {
+    text-align: center;
+  }
+  
+  .stat-number {
+    display: block;
+    font-size: var(--text-3xl);
+    font-weight: var(--font-bold);
+    color: var(--accent-gold);
+    line-height: 1;
+  }
+  
+  .stat-label {
+    display: block;
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+    margin-top: var(--space-1);
+  }
+  
+  .stat-divider {
+    width: 1px;
+    height: 40px;
+    background: rgba(212, 175, 55, 0.2);
+  }
+  
+  /* 课程模块 */
+  .courses-modules {
+    padding: var(--space-12) 0;
+  }
+  
+  .modules-container {
+    max-width: var(--container-xl);
+    margin: 0 auto;
+    padding: 0 var(--space-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+  }
+  
+  .module-card {
+    background: var(--gradient-dark);
+    border: var(--border-thin);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: all var(--transition-normal);
+  }
+  
+  .module-card:hover {
+    box-shadow: var(--shadow-mystical-lg);
+    border-color: rgba(212, 175, 55, 0.4);
+  }
+  
+  .module-header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+    padding: var(--space-6);
+    background: rgba(212, 175, 55, 0.05);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+  }
+  
+  .module-number {
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--accent-gold);
+    color: var(--bg-primary);
+    font-size: var(--text-2xl);
+    font-weight: var(--font-bold);
+    border-radius: var(--radius-full);
+    flex-shrink: 0;
+  }
+  
+  .module-info {
+    flex: 1;
+  }
+  
+  .module-title {
+    font-size: var(--text-2xl);
+    font-weight: var(--font-bold);
+    color: var(--text-primary);
+    margin-bottom: var(--space-1);
+  }
+  
+  .module-subtitle {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+    font-style: italic;
+  }
+  
+  .module-meta {
+    flex-shrink: 0;
+  }
+  
+  .module-lessons-count {
+    display: inline-block;
+    padding: var(--space-2) var(--space-4);
+    background: rgba(212, 175, 55, 0.1);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-radius: var(--radius-full);
+    font-size: var(--text-sm);
+    color: var(--accent-gold);
+  }
+  
+  .module-description {
+    padding: var(--space-4) var(--space-6);
+    font-size: var(--text-base);
+    color: var(--text-secondary);
+    line-height: var(--leading-relaxed);
+  }
+  
+  /* 课程列表 */
+  .module-lessons {
+    border-top: 1px solid rgba(212, 175, 55, 0.1);
+  }
+  
+  .lesson-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    padding: var(--space-4) var(--space-6);
+    text-decoration: none;
+    color: inherit;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.05);
+    transition: all var(--transition-fast);
+  }
+  
+  .lesson-item:last-child {
+    border-bottom: none;
+  }
+  
+  .lesson-item:hover {
+    background: rgba(212, 175, 55, 0.05);
+  }
+  
+  .lesson-number {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(212, 175, 55, 0.1);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-radius: var(--radius-full);
+    font-size: var(--text-sm);
+    font-weight: var(--font-bold);
+    color: var(--accent-gold);
+    flex-shrink: 0;
+  }
+  
+  .lesson-info {
+    flex: 1;
+    min-width: 0;
+  }
+  
+  .lesson-title {
+    font-size: var(--text-base);
+    font-weight: var(--font-semibold);
+    color: var(--text-primary);
+    margin-bottom: var(--space-1);
+  }
+  
+  .lesson-subtitle {
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+    font-style: italic;
+    margin-bottom: var(--space-1);
+  }
+  
+  .lesson-description {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  
+  .lesson-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: var(--space-1);
+    flex-shrink: 0;
+  }
+  
+  .lesson-duration {
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+  }
+  
+  .lesson-status {
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+  }
+  
+  .lesson-arrow {
+    font-size: var(--text-lg);
+    color: var(--text-muted);
+    transition: color var(--transition-fast);
+  }
+  
+  .lesson-item:hover .lesson-arrow {
+    color: var(--accent-gold);
+  }
+  
+  /* 学习建议 */
+  .courses-tips {
+    background: var(--bg-secondary);
+    padding: var(--space-12) 0;
+  }
+  
+  .tips-container {
+    max-width: var(--container-xl);
+    margin: 0 auto;
+    padding: 0 var(--space-4);
+  }
+  
+  .section-title {
+    font-size: var(--text-3xl);
+    font-weight: var(--font-bold);
+    color: var(--accent-gold);
+    text-align: center;
+    margin-bottom: var(--space-8);
+  }
+  
+  .tips-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-6);
+  }
+  
+  .tip-card {
+    background: var(--bg-tertiary);
+    border: var(--border-thin);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+    text-align: center;
+    transition: all var(--transition-normal);
+  }
+  
+  .tip-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-mystical-lg);
+    border-color: rgba(212, 175, 55, 0.4);
+  }
+  
+  .tip-icon {
+    font-size: 48px;
+    margin-bottom: var(--space-4);
+  }
+  
+  .tip-title {
+    font-size: var(--text-lg);
+    font-weight: var(--font-bold);
+    color: var(--text-primary);
+    margin-bottom: var(--space-3);
+  }
+  
+  .tip-description {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    line-height: var(--leading-relaxed);
+  }
+  
+  /* 响应式设计 */
+  @media (max-width: 1024px) {
+    .tips-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .courses-header {
+      padding: var(--space-12) 0;
+    }
+    
+    .courses-title {
+      font-size: var(--text-4xl);
+    }
+    
+    .courses-stats {
+      flex-wrap: wrap;
+      gap: var(--space-4);
+    }
+    
+    .stat-divider {
+      display: none;
+    }
+    
+    .module-header {
+      flex-wrap: wrap;
+      gap: var(--space-4);
+    }
+    
+    .module-number {
+      width: 48px;
+      height: 48px;
+      font-size: var(--text-xl);
+    }
+    
+    .module-title {
+      font-size: var(--text-xl);
+    }
+    
+    .lesson-item {
+      flex-wrap: wrap;
+      gap: var(--space-3);
+    }
+    
+    .lesson-info {
+      flex-basis: 100%;
+      order: 1;
+    }
+    
+    .lesson-meta {
+      flex-direction: row;
+      gap: var(--space-4);
+      order: 2;
+    }
+    
+    .lesson-arrow {
+      display: none;
+    }
+    
+    .tips-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

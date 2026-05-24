@@ -1,0 +1,477 @@
+---
+/**
+ * 通知设置页面
+ * 塔罗牌学习平台 - 通知设置
+ * 
+ * @author Tarot Learning Platform
+ * @date 2024-01-01
+ */
+
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout title="通知设置">
+  <div class="notifications-page">
+    <!-- 页面头部 -->
+    <header class="notifications-header">
+      <div class="notifications-header-container">
+        <a href="/profile" class="back-link">
+          <span>←</span>
+          <span>返回个人中心</span>
+        </a>
+        <h1 class="notifications-title">通知设置</h1>
+      </div>
+    </header>
+    
+    <!-- 通知设置 -->
+    <section class="notifications-settings">
+      <div class="settings-container">
+        <!-- 浏览器通知 -->
+        <div class="settings-section">
+          <h2 class="section-title">浏览器通知</h2>
+          <p class="section-description">
+            当数据在其他设备更新时显示通知
+          </p>
+          
+          <div class="setting-item">
+            <div class="setting-info">
+              <h3 class="setting-name">启用浏览器通知</h3>
+              <p class="setting-desc">允许网站发送浏览器通知</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="browser-notifications" />
+              <span class="slider"></span>
+            </label>
+          </div>
+          
+          <div class="setting-item">
+            <div class="setting-info">
+              <h3 class="setting-name">每日抽牌提醒</h3>
+              <p class="setting-desc">每天提醒你进行每日抽牌</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="daily-reminder" />
+              <span class="slider"></span>
+            </label>
+          </div>
+          
+          <div class="setting-item">
+            <div class="setting-info">
+              <h3 class="setting-name">学习进度提醒</h3>
+              <p class="setting-desc">当你长时间没有学习时提醒</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="progress-reminder" />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+        
+        <!-- 页面内通知 -->
+        <div class="settings-section">
+          <h2 class="section-title">页面内通知</h2>
+          <p class="section-description">
+            在页面内显示 Toast 提示
+          </p>
+          
+          <div class="setting-item">
+            <div class="setting-info">
+              <h3 class="setting-name">启用页面内通知</h3>
+              <p class="setting-desc">在页面内显示临时提示信息</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="toast-notifications" />
+              <span class="slider"></span>
+            </label>
+          </div>
+          
+          <div class="setting-item">
+            <div class="setting-info">
+              <h3 class="setting-name">声音提示</h3>
+              <p class="setting-desc">收到通知时播放提示音</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="sound-notifications" />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+        
+        <!-- 系统通知 -->
+        <div class="settings-section">
+          <h2 class="section-title">系统通知</h2>
+          <p class="section-description">
+            系统状态和同步相关的通知
+          </p>
+          
+          <div class="setting-item">
+            <div class="setting-info">
+              <h3 class="setting-name">离线状态提示</h3>
+              <p class="setting-desc">网络断开或恢复时显示提示</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="offline-notifications" />
+              <span class="slider"></span>
+            </label>
+          </div>
+          
+          <div class="setting-item">
+            <div class="setting-info">
+              <h3 class="setting-name">同步状态提示</h3>
+              <p class="setting-desc">数据同步成功或失败时显示提示</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="sync-notifications" />
+              <span class="slider"></span>
+            </label>
+          </div>
+          
+          <div class="setting-item">
+            <div class="setting-info">
+              <h3 class="setting-name">冲突提示</h3>
+              <p class="setting-desc">检测到数据冲突时显示提示</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="conflict-notifications" />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+        
+        <!-- 操作按钮 -->
+        <div class="settings-actions">
+          <button class="btn btn-secondary" id="reset-btn">
+            恢复默认设置
+          </button>
+          <button class="btn btn-primary" id="save-btn">
+            保存设置
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+</Layout>
+
+<style>
+  /* 页面样式 */
+  .notifications-page {
+    min-height: 100vh;
+  }
+  
+  /* 页面头部 */
+  .notifications-header {
+    background: var(--bg-secondary);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+    padding: var(--space-6) 0;
+  }
+  
+  .notifications-header-container {
+    max-width: var(--container-lg);
+    margin: 0 auto;
+    padding: 0 var(--space-4);
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+  }
+  
+  .back-link {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: var(--text-sm);
+    transition: color var(--transition-fast);
+  }
+  
+  .back-link:hover {
+    color: var(--accent-gold);
+  }
+  
+  .notifications-title {
+    font-size: var(--text-2xl);
+    font-weight: var(--font-bold);
+    color: var(--accent-gold);
+    margin: 0;
+  }
+  
+  /* 通知设置 */
+  .notifications-settings {
+    padding: var(--space-8) 0;
+  }
+  
+  .settings-container {
+    max-width: var(--container-lg);
+    margin: 0 auto;
+    padding: 0 var(--space-4);
+  }
+  
+  .settings-section {
+    background: var(--gradient-dark);
+    border: var(--border-thin);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+    margin-bottom: var(--space-6);
+  }
+  
+  .section-title {
+    font-size: var(--text-xl);
+    font-weight: var(--font-bold);
+    color: var(--text-primary);
+    margin-bottom: var(--space-2);
+  }
+  
+  .section-description {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+    margin-bottom: var(--space-6);
+  }
+  
+  .setting-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-4) 0;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+  }
+  
+  .setting-item:last-child {
+    border-bottom: none;
+  }
+  
+  .setting-info {
+    flex: 1;
+  }
+  
+  .setting-name {
+    font-size: var(--text-base);
+    font-weight: var(--font-medium);
+    color: var(--text-primary);
+    margin-bottom: var(--space-1);
+  }
+  
+  .setting-desc {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+  }
+  
+  /* 开关样式 */
+  .switch {
+    position: relative;
+    display: inline-block;
+    width: 48px;
+    height: 24px;
+    flex-shrink: 0;
+  }
+  
+  .switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+  
+  .slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(255, 255, 255, 0.1);
+    transition: var(--transition-fast);
+    border-radius: var(--radius-full);
+  }
+  
+  .slider:before {
+    position: absolute;
+    content: "";
+    height: 20px;
+    width: 20px;
+    left: 2px;
+    bottom: 2px;
+    background-color: var(--text-secondary);
+    transition: var(--transition-fast);
+    border-radius: var(--radius-full);
+  }
+  
+  input:checked + .slider {
+    background-color: var(--accent-gold);
+  }
+  
+  input:checked + .slider:before {
+    transform: translateX(24px);
+    background-color: var(--bg-primary);
+  }
+  
+  input:focus + .slider {
+    box-shadow: 0 0 1px var(--accent-gold);
+  }
+  
+  /* 操作按钮 */
+  .settings-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--space-4);
+    margin-top: var(--space-8);
+  }
+  
+  /* 响应式设计 */
+  @media (max-width: 768px) {
+    .notifications-header-container {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-3);
+    }
+    
+    .setting-item {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-3);
+    }
+    
+    .settings-actions {
+      flex-direction: column;
+    }
+    
+    .settings-actions .btn {
+      width: 100%;
+    }
+  }
+</style>
+
+<script>
+  // 默认设置
+  const defaultSettings = {
+    browserNotifications: false,
+    dailyReminder: true,
+    progressReminder: true,
+    toastNotifications: true,
+    soundNotifications: true,
+    offlineNotifications: true,
+    syncNotifications: true,
+    conflictNotifications: true
+  };
+  
+  // DOM 元素
+  const browserNotifications = document.getElementById('browser-notifications') as HTMLInputElement;
+  const dailyReminder = document.getElementById('daily-reminder') as HTMLInputElement;
+  const progressReminder = document.getElementById('progress-reminder') as HTMLInputElement;
+  const toastNotifications = document.getElementById('toast-notifications') as HTMLInputElement;
+  const soundNotifications = document.getElementById('sound-notifications') as HTMLInputElement;
+  const offlineNotifications = document.getElementById('offline-notifications') as HTMLInputElement;
+  const syncNotifications = document.getElementById('sync-notifications') as HTMLInputElement;
+  const conflictNotifications = document.getElementById('conflict-notifications') as HTMLInputElement;
+  const resetBtn = document.getElementById('reset-btn');
+  const saveBtn = document.getElementById('save-btn');
+  
+  // 获取设置
+  function getSettings() {
+    const saved = localStorage.getItem('notification-settings');
+    if (saved) {
+      return { ...defaultSettings, ...JSON.parse(saved) };
+    }
+    return { ...defaultSettings };
+  }
+  
+  // 保存设置
+  function saveSettings(settings: any) {
+    localStorage.setItem('notification-settings', JSON.stringify(settings));
+  }
+  
+  // 更新显示
+  function updateDisplay() {
+    const settings = getSettings();
+    
+    if (browserNotifications) browserNotifications.checked = settings.browserNotifications;
+    if (dailyReminder) dailyReminder.checked = settings.dailyReminder;
+    if (progressReminder) progressReminder.checked = settings.progressReminder;
+    if (toastNotifications) toastNotifications.checked = settings.toastNotifications;
+    if (soundNotifications) soundNotifications.checked = settings.soundNotifications;
+    if (offlineNotifications) offlineNotifications.checked = settings.offlineNotifications;
+    if (syncNotifications) syncNotifications.checked = settings.syncNotifications;
+    if (conflictNotifications) conflictNotifications.checked = settings.conflictNotifications;
+  }
+  
+  // 请求通知权限
+  async function requestNotificationPermission() {
+    if (!('Notification' in window)) {
+      showToast('您的浏览器不支持通知功能', 'error');
+      return false;
+    }
+    
+    if (Notification.permission === 'granted') {
+      return true;
+    }
+    
+    if (Notification.permission === 'denied') {
+      showToast('通知权限被拒绝，请在浏览器设置中启用', 'error');
+      return false;
+    }
+    
+    const permission = await Notification.requestPermission();
+    return permission === 'granted';
+  }
+  
+  // 保存当前设置
+  async function saveCurrentSettings() {
+    const settings = {
+      browserNotifications: browserNotifications?.checked || false,
+      dailyReminder: dailyReminder?.checked || false,
+      progressReminder: progressReminder?.checked || false,
+      toastNotifications: toastNotifications?.checked || false,
+      soundNotifications: soundNotifications?.checked || false,
+      offlineNotifications: offlineNotifications?.checked || false,
+      syncNotifications: syncNotifications?.checked || false,
+      conflictNotifications: conflictNotifications?.checked || false
+    };
+    
+    // 如果启用了浏览器通知，请求权限
+    if (settings.browserNotifications) {
+      const granted = await requestNotificationPermission();
+      if (!granted) {
+        settings.browserNotifications = false;
+        if (browserNotifications) browserNotifications.checked = false;
+      }
+    }
+    
+    saveSettings(settings);
+    showToast('设置已保存', 'success');
+  }
+  
+  // 恢复默认设置
+  function resetSettings() {
+    if (!confirm('确定要恢复默认设置吗？')) return;
+    
+    saveSettings(defaultSettings);
+    updateDisplay();
+    showToast('已恢复默认设置', 'success');
+  }
+  
+  // 显示提示
+  function showToast(message: string, type: string = 'info') {
+    const container = document.getElementById('toast-container');
+    if (!container) return;
+    
+    const toast = document.createElement('div');
+    toast.className = `toast toast-${type}`;
+    toast.innerHTML = `
+      <div class="toast-content">
+        <span class="toast-icon">${type === 'success' ? '✓' : 'ℹ'}</span>
+        <span class="toast-message">${message}</span>
+      </div>
+    `;
+    
+    container.appendChild(toast);
+    
+    setTimeout(() => {
+      toast.remove();
+    }, 3000);
+  }
+  
+  // 事件监听
+  if (resetBtn) resetBtn.addEventListener('click', resetSettings);
+  if (saveBtn) saveBtn.addEventListener('click', saveCurrentSettings);
+  
+  // 初始化
+  updateDisplay();
+</script>

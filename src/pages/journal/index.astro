@@ -1,0 +1,814 @@
+---
+/**
+ * 学习日记页面
+ * 塔罗牌学习平台 - 学习日记功能
+ * 
+ * @author Tarot Learning Platform
+ * @date 2024-01-01
+ */
+
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout title="学习日记">
+  <div class="journal-page">
+    <!-- 页面头部 -->
+    <header class="journal-header">
+      <div class="journal-header-container">
+        <h1 class="journal-title">学习日记</h1>
+        <p class="journal-description">
+          记录你的塔罗牌学习之旅，追踪成长轨迹
+        </p>
+        <button class="btn btn-primary" id="new-entry-btn">
+          <span>✏️</span>
+          <span>新建日记</span>
+        </button>
+      </div>
+    </header>
+    
+    <!-- 筛选器 -->
+    <section class="journal-filters">
+      <div class="filters-container">
+        <div class="filter-group">
+          <label class="filter-label">日记类型</label>
+          <div class="filter-buttons">
+            <button class="filter-btn active" data-type="all">全部</button>
+            <button class="filter-btn" data-type="daily_draw">每日抽牌</button>
+            <button class="filter-btn" data-type="practice">解牌练习</button>
+            <button class="filter-btn" data-type="reflection">个人反思</button>
+            <button class="filter-btn" data-type="quiz">测验记录</button>
+          </div>
+        </div>
+        
+        <div class="filter-group">
+          <label class="filter-label">搜索</label>
+          <input 
+            type="text" 
+            class="input" 
+            placeholder="搜索日记内容..." 
+            id="journal-search"
+          />
+        </div>
+      </div>
+    </section>
+    
+    <!-- 日记列表 -->
+    <section class="journal-list">
+      <div class="list-container">
+        <!-- 日记条目将通过 JavaScript 动态填充 -->
+        <div class="journal-empty" id="journal-empty">
+          <div class="empty-state">
+            <div class="empty-state-icon">📝</div>
+            <h3 class="empty-state-title">暂无日记</h3>
+            <p class="empty-state-description">
+              开始记录你的塔罗牌学习之旅，留下宝贵的回忆和感悟
+            </p>
+            <button class="btn btn-primary" id="empty-new-btn">
+              <span>✏️</span>
+              <span>写第一篇日记</span>
+            </button>
+          </div>
+        </div>
+        
+        <div class="journal-entries" id="journal-entries" style="display: none;">
+          <!-- 日记条目将通过 JavaScript 动态填充 -->
+        </div>
+        
+        <!-- 分页 -->
+        <div class="journal-pagination" id="journal-pagination" style="display: none;">
+          <button class="btn btn-ghost" id="prev-page" disabled>上一页</button>
+          <span class="page-info">第 <span id="current-page">1</span> 页</span>
+          <button class="btn btn-ghost" id="next-page">下一页</button>
+        </div>
+      </div>
+    </section>
+    
+    <!-- 新建日记模态框 -->
+    <div class="modal-backdrop" id="new-entry-modal" style="display: none;">
+      <div class="modal modal-lg">
+        <div class="modal-header">
+          <h3 class="modal-title">新建日记</h3>
+          <button class="modal-close" id="modal-close">✕</button>
+        </div>
+        <div class="modal-body">
+          <form id="journal-form">
+            <div class="form-group">
+              <label class="form-label">日记类型</label>
+              <select class="select" id="entry-type" required>
+                <option value="">请选择类型</option>
+                <option value="daily_draw">每日抽牌</option>
+                <option value="practice">解牌练习</option>
+                <option value="reflection">个人反思</option>
+                <option value="quiz">测验记录</option>
+              </select>
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label">标题</label>
+              <input 
+                type="text" 
+                class="input" 
+                id="entry-title" 
+                placeholder="给日记起个标题..."
+                required
+              />
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label">内容</label>
+              <textarea 
+                class="textarea" 
+                id="entry-content" 
+                placeholder="写下你的想法、感受和学习心得..."
+                rows="10"
+                required
+              ></textarea>
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label">相关卡牌（可选）</label>
+              <select class="select" id="entry-card">
+                <option value="">无</option>
+                <!-- 卡牌选项将通过 JavaScript 动态填充 -->
+              </select>
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label">标签（可选）</label>
+              <input 
+                type="text" 
+                class="input" 
+                id="entry-tags" 
+                placeholder="用逗号分隔多个标签..."
+              />
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" id="modal-cancel">取消</button>
+          <button class="btn btn-primary" id="modal-save">保存日记</button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- 查看日记模态框 -->
+    <div class="modal-backdrop" id="view-entry-modal" style="display: none;">
+      <div class="modal modal-lg">
+        <div class="modal-header">
+          <h3 class="modal-title" id="view-entry-title"></h3>
+          <button class="modal-close" id="view-modal-close">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="entry-meta">
+            <span class="entry-type" id="view-entry-type"></span>
+            <span class="entry-date" id="view-entry-date"></span>
+          </div>
+          <div class="entry-content" id="view-entry-content"></div>
+          <div class="entry-tags" id="view-entry-tags"></div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" id="view-modal-close-btn">关闭</button>
+          <button class="btn btn-danger" id="view-modal-delete">删除</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  /* 页面样式 */
+  .journal-page {
+    min-height: 100vh;
+  }
+  
+  /* 页面头部 */
+  .journal-header {
+    background: var(--gradient-radial);
+    padding: var(--space-12) 0;
+  }
+  
+  .journal-header-container {
+    max-width: var(--container-xl);
+    margin: 0 auto;
+    padding: 0 var(--space-4);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+  }
+  
+  .journal-title {
+    font-size: var(--text-4xl);
+    font-weight: var(--font-bold);
+    color: var(--accent-gold);
+    margin: 0;
+  }
+  
+  .journal-description {
+    font-size: var(--text-lg);
+    color: var(--text-secondary);
+    margin: 0;
+  }
+  
+  /* 筛选器 */
+  .journal-filters {
+    background: var(--bg-secondary);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+    padding: var(--space-6) 0;
+    position: sticky;
+    top: var(--header-height);
+    z-index: var(--z-sticky);
+  }
+  
+  .filters-container {
+    max-width: var(--container-xl);
+    margin: 0 auto;
+    padding: 0 var(--space-4);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-6);
+    align-items: flex-end;
+  }
+  
+  .filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+  
+  .filter-label {
+    font-size: var(--text-sm);
+    font-weight: var(--font-medium);
+    color: var(--text-secondary);
+  }
+  
+  .filter-buttons {
+    display: flex;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+  }
+  
+  .filter-btn {
+    padding: var(--space-2) var(--space-4);
+    background: transparent;
+    border: var(--border-thin);
+    border-radius: var(--radius-md);
+    color: var(--text-secondary);
+    font-size: var(--text-sm);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+  }
+  
+  .filter-btn:hover {
+    background: rgba(212, 175, 55, 0.1);
+    border-color: var(--accent-gold);
+    color: var(--accent-gold);
+  }
+  
+  .filter-btn.active {
+    background: var(--accent-gold);
+    border-color: var(--accent-gold);
+    color: var(--bg-primary);
+  }
+  
+  /* 日记列表 */
+  .journal-list {
+    padding: var(--space-8) 0;
+  }
+  
+  .list-container {
+    max-width: var(--container-xl);
+    margin: 0 auto;
+    padding: 0 var(--space-4);
+  }
+  
+  .journal-empty {
+    padding: var(--space-12) 0;
+  }
+  
+  .empty-state {
+    text-align: center;
+  }
+  
+  .empty-state-icon {
+    font-size: 64px;
+    margin-bottom: var(--space-4);
+  }
+  
+  .empty-state-title {
+    font-size: var(--text-2xl);
+    font-weight: var(--font-bold);
+    color: var(--text-primary);
+    margin-bottom: var(--space-2);
+  }
+  
+  .empty-state-description {
+    font-size: var(--text-base);
+    color: var(--text-secondary);
+    margin-bottom: var(--space-6);
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  /* 日记条目 */
+  .journal-entries {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+  
+  .journal-entry {
+    background: var(--gradient-dark);
+    border: var(--border-thin);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+    cursor: pointer;
+    transition: all var(--transition-normal);
+  }
+  
+  .journal-entry:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-mystical-lg);
+    border-color: rgba(212, 175, 55, 0.4);
+  }
+  
+  .entry-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-3);
+  }
+  
+  .entry-type {
+    display: inline-block;
+    padding: var(--space-1) var(--space-3);
+    background: rgba(212, 175, 55, 0.1);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-radius: var(--radius-full);
+    font-size: var(--text-xs);
+    color: var(--accent-gold);
+  }
+  
+  .entry-date {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+  }
+  
+  .entry-title {
+    font-size: var(--text-lg);
+    font-weight: var(--font-bold);
+    color: var(--text-primary);
+    margin-bottom: var(--space-2);
+  }
+  
+  .entry-preview {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    line-height: var(--leading-relaxed);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  
+  .entry-footer {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    margin-top: var(--space-4);
+    padding-top: var(--space-3);
+    border-top: 1px solid rgba(212, 175, 55, 0.1);
+  }
+  
+  .entry-card {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+  }
+  
+  .entry-tags {
+    display: flex;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+  }
+  
+  .entry-tag {
+    display: inline-block;
+    padding: var(--space-1) var(--space-2);
+    background: rgba(212, 175, 55, 0.05);
+    border: 1px solid rgba(212, 175, 55, 0.1);
+    border-radius: var(--radius-full);
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+  }
+  
+  /* 分页 */
+  .journal-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-4);
+    margin-top: var(--space-8);
+  }
+  
+  .page-info {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+  }
+  
+  /* 模态框 */
+  .modal-lg {
+    max-width: 700px;
+  }
+  
+  .form-group {
+    margin-bottom: var(--space-6);
+  }
+  
+  .form-label {
+    display: block;
+    margin-bottom: var(--space-2);
+    font-size: var(--text-sm);
+    font-weight: var(--font-medium);
+    color: var(--text-secondary);
+  }
+  
+  .entry-meta {
+    display: flex;
+    gap: var(--space-4);
+    margin-bottom: var(--space-6);
+  }
+  
+  .entry-content {
+    font-size: var(--text-base);
+    color: var(--text-secondary);
+    line-height: var(--leading-relaxed);
+    white-space: pre-wrap;
+    margin-bottom: var(--space-6);
+  }
+  
+  /* 响应式设计 */
+  @media (max-width: 768px) {
+    .journal-header-container {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    
+    .journal-title {
+      font-size: var(--text-3xl);
+    }
+    
+    .filters-container {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    
+    .filter-group {
+      width: 100%;
+    }
+    
+    .filter-buttons {
+      flex-wrap: wrap;
+    }
+    
+    .entry-header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-2);
+    }
+  }
+</style>
+
+<script>
+  // 日记类型映射
+  const entryTypeMap: Record<string, string> = {
+    daily_draw: '每日抽牌',
+    practice: '解牌练习',
+    reflection: '个人反思',
+    quiz: '测验记录'
+  };
+  
+  // DOM 元素
+  const newEntryBtn = document.getElementById('new-entry-btn');
+  const emptyNewBtn = document.getElementById('empty-new-btn');
+  const newEntryModal = document.getElementById('new-entry-modal');
+  const viewEntryModal = document.getElementById('view-entry-modal');
+  const modalClose = document.getElementById('modal-close');
+  const modalCancel = document.getElementById('modal-cancel');
+  const modalSave = document.getElementById('modal-save');
+  const viewModalClose = document.getElementById('view-modal-close');
+  const viewModalCloseBtn = document.getElementById('view-modal-close-btn');
+  const viewModalDelete = document.getElementById('view-modal-delete');
+  const journalForm = document.getElementById('journal-form') as HTMLFormElement;
+  const journalEmpty = document.getElementById('journal-empty');
+  const journalEntries = document.getElementById('journal-entries');
+  const journalPagination = document.getElementById('journal-pagination');
+  const journalSearch = document.getElementById('journal-search') as HTMLInputElement;
+  const filterButtons = document.querySelectorAll('.filter-btn');
+  
+  // 状态
+  let currentFilter = 'all';
+  let currentSearch = '';
+  let currentPage = 1;
+  const pageSize = 10;
+  let viewingEntryId: string | null = null;
+  
+  // 获取日记数据
+  function getEntries(): any[] {
+    return JSON.parse(localStorage.getItem('journal-entries') || '[]');
+  }
+  
+  // 保存日记数据
+  function saveEntries(entries: any[]) {
+    localStorage.setItem('journal-entries', JSON.stringify(entries));
+  }
+  
+  // 筛选日记
+  function filterEntries(entries: any[]) {
+    return entries.filter(entry => {
+      const matchesType = currentFilter === 'all' || entry.type === currentFilter;
+      const matchesSearch = currentSearch === '' || 
+        entry.title.toLowerCase().includes(currentSearch.toLowerCase()) ||
+        entry.content.toLowerCase().includes(currentSearch.toLowerCase());
+      return matchesType && matchesSearch;
+    });
+  }
+  
+  // 显示日记列表
+  function displayEntries() {
+    const entries = getEntries();
+    const filtered = filterEntries(entries);
+    
+    if (filtered.length === 0) {
+      if (journalEmpty) journalEmpty.style.display = 'block';
+      if (journalEntries) journalEntries.style.display = 'none';
+      if (journalPagination) journalPagination.style.display = 'none';
+      return;
+    }
+    
+    if (journalEmpty) journalEmpty.style.display = 'none';
+    if (journalEntries) journalEntries.style.display = 'flex';
+    
+    // 分页
+    const totalPages = Math.ceil(filtered.length / pageSize);
+    const startIndex = (currentPage - 1) * pageSize;
+    const endIndex = startIndex + pageSize;
+    const pageEntries = filtered.slice(startIndex, endIndex);
+    
+    // 渲染日记条目
+    if (journalEntries) {
+      journalEntries.innerHTML = pageEntries.map(entry => `
+        <div class="journal-entry" data-id="${entry.id}">
+          <div class="entry-header">
+            <span class="entry-type">${entryTypeMap[entry.type] || entry.type}</span>
+            <span class="entry-date">${formatDate(entry.createdAt)}</span>
+          </div>
+          <h3 class="entry-title">${escapeHtml(entry.title)}</h3>
+          <p class="entry-preview">${escapeHtml(entry.content)}</p>
+          <div class="entry-footer">
+            ${entry.cardName ? `<span class="entry-card">🃏 ${entry.cardName}</span>` : ''}
+            ${entry.tags && entry.tags.length > 0 ? `
+              <div class="entry-tags">
+                ${entry.tags.map((tag: string) => `<span class="entry-tag">#${escapeHtml(tag)}</span>`).join('')}
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `).join('');
+      
+      // 添加点击事件
+      const entryElements = journalEntries.querySelectorAll('.journal-entry');
+      entryElements.forEach(el => {
+        el.addEventListener('click', () => {
+          const id = el.getAttribute('data-id');
+          if (id) viewEntry(id);
+        });
+      });
+    }
+    
+    // 更新分页
+    if (journalPagination) {
+      journalPagination.style.display = totalPages > 1 ? 'flex' : 'none';
+      
+      const prevBtn = document.getElementById('prev-page') as HTMLButtonElement;
+      const nextBtn = document.getElementById('next-page') as HTMLButtonElement;
+      const currentPageSpan = document.getElementById('current-page');
+      
+      if (prevBtn) prevBtn.disabled = currentPage <= 1;
+      if (nextBtn) nextBtn.disabled = currentPage >= totalPages;
+      if (currentPageSpan) currentPageSpan.textContent = currentPage.toString();
+    }
+  }
+  
+  // 格式化日期
+  function formatDate(timestamp: number): string {
+    const date = new Date(timestamp);
+    const year = date.getFullYear();
+    const month = date.getMonth() + 1;
+    const day = date.getDate();
+    const hours = date.getHours().toString().padStart(2, '0');
+    const minutes = date.getMinutes().toString().padStart(2, '0');
+    return `${year}年${month}月${day}日 ${hours}:${minutes}`;
+  }
+  
+  // HTML 转义
+  function escapeHtml(text: string): string {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+  }
+  
+  // 打开新建模态框
+  function openNewModal() {
+    if (newEntryModal) {
+      newEntryModal.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+    }
+    
+    // 重置表单
+    if (journalForm) journalForm.reset();
+    
+    // 填充卡牌选项
+    const cardSelect = document.getElementById('entry-card') as HTMLSelectElement;
+    if (cardSelect) {
+      // 这里可以动态加载卡牌数据
+      cardSelect.innerHTML = '<option value="">无</option>';
+    }
+  }
+  
+  // 关闭模态框
+  function closeModals() {
+    if (newEntryModal) newEntryModal.style.display = 'none';
+    if (viewEntryModal) viewEntryModal.style.display = 'none';
+    document.body.style.overflow = '';
+  }
+  
+  // 保存日记
+  function saveEntry() {
+    const type = (document.getElementById('entry-type') as HTMLSelectElement)?.value;
+    const title = (document.getElementById('entry-title') as HTMLInputElement)?.value;
+    const content = (document.getElementById('entry-content') as HTMLTextAreaElement)?.value;
+    const cardId = (document.getElementById('entry-card') as HTMLSelectElement)?.value;
+    const tagsStr = (document.getElementById('entry-tags') as HTMLInputElement)?.value;
+    
+    if (!type || !title || !content) {
+      alert('请填写必填字段');
+      return;
+    }
+    
+    const tags = tagsStr ? tagsStr.split(',').map(t => t.trim()).filter(t => t) : [];
+    
+    const entry = {
+      id: Date.now().toString(),
+      type,
+      title,
+      content,
+      cardId: cardId || null,
+      cardName: cardId ? (document.getElementById('entry-card') as HTMLSelectElement)?.selectedOptions[0]?.text : null,
+      tags,
+      createdAt: Date.now(),
+      updatedAt: Date.now()
+    };
+    
+    const entries = getEntries();
+    entries.unshift(entry);
+    saveEntries(entries);
+    
+    closeModals();
+    displayEntries();
+    
+    // 显示成功提示
+    showToast('日记已保存', 'success');
+  }
+  
+  // 查看日记
+  function viewEntry(id: string) {
+    const entries = getEntries();
+    const entry = entries.find(e => e.id === id);
+    if (!entry) return;
+    
+    viewingEntryId = id;
+    
+    // 更新模态框内容
+    const viewTitle = document.getElementById('view-entry-title');
+    const viewType = document.getElementById('view-entry-type');
+    const viewDate = document.getElementById('view-entry-date');
+    const viewContent = document.getElementById('view-entry-content');
+    const viewTags = document.getElementById('view-entry-tags');
+    
+    if (viewTitle) viewTitle.textContent = entry.title;
+    if (viewType) viewType.textContent = entryTypeMap[entry.type] || entry.type;
+    if (viewDate) viewDate.textContent = formatDate(entry.createdAt);
+    if (viewContent) viewContent.textContent = entry.content;
+    if (viewTags) {
+      viewTags.innerHTML = entry.tags && entry.tags.length > 0 
+        ? entry.tags.map((tag: string) => `<span class="entry-tag">#${escapeHtml(tag)}</span>`).join('')
+        : '';
+    }
+    
+    // 显示模态框
+    if (viewEntryModal) {
+      viewEntryModal.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+    }
+  }
+  
+  // 删除日记
+  function deleteEntry() {
+    if (!viewingEntryId) return;
+    if (!confirm('确定要删除这篇日记吗？')) return;
+    
+    let entries = getEntries();
+    entries = entries.filter(e => e.id !== viewingEntryId);
+    saveEntries(entries);
+    
+    closeModals();
+    displayEntries();
+    
+    showToast('日记已删除', 'success');
+  }
+  
+  // 显示提示
+  function showToast(message: string, type: string = 'info') {
+    const container = document.getElementById('toast-container');
+    if (!container) return;
+    
+    const toast = document.createElement('div');
+    toast.className = `toast toast-${type}`;
+    toast.innerHTML = `
+      <div class="toast-content">
+        <span class="toast-icon">${type === 'success' ? '✓' : 'ℹ'}</span>
+        <span class="toast-message">${message}</span>
+      </div>
+    `;
+    
+    container.appendChild(toast);
+    
+    setTimeout(() => {
+      toast.remove();
+    }, 3000);
+  }
+  
+  // 事件监听
+  if (newEntryBtn) newEntryBtn.addEventListener('click', openNewModal);
+  if (emptyNewBtn) emptyNewBtn.addEventListener('click', openNewModal);
+  if (modalClose) modalClose.addEventListener('click', closeModals);
+  if (modalCancel) modalCancel.addEventListener('click', closeModals);
+  if (modalSave) modalSave.addEventListener('click', saveEntry);
+  if (viewModalClose) viewModalClose.addEventListener('click', closeModals);
+  if (viewModalCloseBtn) viewModalCloseBtn.addEventListener('click', closeModals);
+  if (viewModalDelete) viewModalDelete.addEventListener('click', deleteEntry);
+  
+  // 筛选按钮
+  filterButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const type = btn.getAttribute('data-type');
+      if (type) {
+        currentFilter = type;
+        currentPage = 1;
+        
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        
+        displayEntries();
+      }
+    });
+  });
+  
+  // 搜索
+  if (journalSearch) {
+    journalSearch.addEventListener('input', () => {
+      currentSearch = journalSearch.value;
+      currentPage = 1;
+      displayEntries();
+    });
+  }
+  
+  // 分页
+  const prevPageBtn = document.getElementById('prev-page');
+  const nextPageBtn = document.getElementById('next-page');
+  
+  if (prevPageBtn) {
+    prevPageBtn.addEventListener('click', () => {
+      if (currentPage > 1) {
+        currentPage--;
+        displayEntries();
+      }
+    });
+  }
+  
+  if (nextPageBtn) {
+    nextPageBtn.addEventListener('click', () => {
+      const entries = filterEntries(getEntries());
+      const totalPages = Math.ceil(entries.length / pageSize);
+      if (currentPage < totalPages) {
+        currentPage++;
+        displayEntries();
+      }
+    });
+  }
+  
+  // 初始化
+  displayEntries();
+</script>

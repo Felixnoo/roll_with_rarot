@@ -1,0 +1,449 @@
+---
+/**
+ * 注册页面
+ * 塔罗牌学习平台 - 用户注册
+ * 
+ * @author Tarot Learning Platform
+ * @date 2024-01-01
+ */
+
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout title="注册">
+  <div class="auth-page">
+    <div class="auth-container">
+      <div class="auth-card">
+        <div class="auth-header">
+          <div class="auth-logo">
+            <span class="auth-logo-icon">✦</span>
+            <span class="auth-logo-text">塔罗学习</span>
+          </div>
+          <h1 class="auth-title">创建账户</h1>
+          <p class="auth-subtitle">开始你的塔罗牌学习之旅</p>
+        </div>
+        
+        <form class="auth-form" id="register-form">
+          <div class="form-group">
+            <label class="form-label" for="name">昵称</label>
+            <input 
+              type="text" 
+              class="input" 
+              id="name" 
+              placeholder="请输入昵称..."
+              required
+            />
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label" for="email">邮箱</label>
+            <input 
+              type="email" 
+              class="input" 
+              id="email" 
+              placeholder="请输入邮箱地址..."
+              required
+            />
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label" for="password">密码</label>
+            <input 
+              type="password" 
+              class="input" 
+              id="password" 
+              placeholder="请输入密码（至少6位）..."
+              minlength="6"
+              required
+            />
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label" for="confirm-password">确认密码</label>
+            <input 
+              type="password" 
+              class="input" 
+              id="confirm-password" 
+              placeholder="请再次输入密码..."
+              minlength="6"
+              required
+            />
+          </div>
+          
+          <div class="form-agreement">
+            <label class="checkbox-wrapper">
+              <input type="checkbox" class="checkbox" id="agreement" required />
+              <span class="checkbox-label">
+                我已阅读并同意
+                <a href="/terms" class="auth-link">服务条款</a>
+                和
+                <a href="/privacy" class="auth-link">隐私政策</a>
+              </span>
+            </label>
+          </div>
+          
+          <div class="form-error" id="form-error" style="display: none;">
+            <span class="error-icon">⚠️</span>
+            <span class="error-text" id="error-text"></span>
+          </div>
+          
+          <button type="submit" class="btn btn-primary btn-lg w-full" id="register-btn">
+            <span class="btn-text">注册</span>
+            <span class="btn-loading" style="display: none;">
+              <span class="spinner spinner-sm"></span>
+              注册中...
+            </span>
+          </button>
+        </form>
+        
+        <div class="auth-divider">
+          <span>或</span>
+        </div>
+        
+        <div class="auth-footer">
+          <p class="auth-footer-text">
+            已有账户？
+            <a href="/auth/login" class="auth-link">立即登录</a>
+          </p>
+        </div>
+        
+        <div class="auth-skip">
+          <a href="/" class="skip-link">跳过注册，直接体验 →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  /* 页面样式 */
+  .auth-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--gradient-radial);
+    padding: var(--space-4);
+  }
+  
+  .auth-container {
+    width: 100%;
+    max-width: 420px;
+  }
+  
+  .auth-card {
+    background: var(--gradient-dark);
+    border: var(--border-thin);
+    border-radius: var(--radius-xl);
+    padding: var(--space-8);
+    box-shadow: var(--shadow-mystical-lg);
+  }
+  
+  /* 头部 */
+  .auth-header {
+    text-align: center;
+    margin-bottom: var(--space-8);
+  }
+  
+  .auth-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-6);
+  }
+  
+  .auth-logo-icon {
+    font-size: var(--text-2xl);
+    color: var(--accent-gold);
+    animation: glow 2s ease-in-out infinite;
+  }
+  
+  .auth-logo-text {
+    font-size: var(--text-xl);
+    font-weight: var(--font-bold);
+    color: var(--accent-gold);
+    font-family: var(--font-chinese), serif;
+  }
+  
+  .auth-title {
+    font-size: var(--text-2xl);
+    font-weight: var(--font-bold);
+    color: var(--text-primary);
+    margin-bottom: var(--space-2);
+  }
+  
+  .auth-subtitle {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+  }
+  
+  /* 表单 */
+  .auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+  
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+  
+  .form-label {
+    font-size: var(--text-sm);
+    font-weight: var(--font-medium);
+    color: var(--text-secondary);
+  }
+  
+  .form-agreement {
+    margin-top: var(--space-2);
+  }
+  
+  .checkbox-wrapper {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-2);
+    cursor: pointer;
+  }
+  
+  .checkbox {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--accent-gold);
+    margin-top: 2px;
+  }
+  
+  .checkbox-label {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    line-height: var(--leading-relaxed);
+  }
+  
+  .auth-link {
+    color: var(--accent-gold);
+    text-decoration: none;
+    font-weight: var(--font-medium);
+  }
+  
+  .auth-link:hover {
+    text-decoration: underline;
+  }
+  
+  /* 错误信息 */
+  .form-error {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-3);
+    background: rgba(139, 0, 0, 0.1);
+    border: 1px solid rgba(139, 0, 0, 0.3);
+    border-radius: var(--radius-md);
+  }
+  
+  .error-icon {
+    font-size: var(--text-base);
+  }
+  
+  .error-text {
+    font-size: var(--text-sm);
+    color: #f87171;
+  }
+  
+  /* 按钮 */
+  .btn-loading {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  
+  /* 分割线 */
+  .auth-divider {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    margin: var(--space-6) 0;
+  }
+  
+  .auth-divider::before,
+  .auth-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(212, 175, 55, 0.2);
+  }
+  
+  .auth-divider span {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+  }
+  
+  /* 底部 */
+  .auth-footer {
+    text-align: center;
+  }
+  
+  .auth-footer-text {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+  }
+  
+  .auth-skip {
+    text-align: center;
+    margin-top: var(--space-6);
+    padding-top: var(--space-4);
+    border-top: 1px solid rgba(212, 175, 55, 0.1);
+  }
+  
+  .skip-link {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+  }
+  
+  .skip-link:hover {
+    color: var(--accent-gold);
+  }
+  
+  /* 响应式设计 */
+  @media (max-width: 480px) {
+    .auth-card {
+      padding: var(--space-6);
+    }
+  }
+</style>
+
+<script>
+  import { supabase } from '../../lib/supabase';
+  
+  // DOM 元素
+  const registerForm = document.getElementById('register-form') as HTMLFormElement;
+  const nameInput = document.getElementById('name') as HTMLInputElement;
+  const emailInput = document.getElementById('email') as HTMLInputElement;
+  const passwordInput = document.getElementById('password') as HTMLInputElement;
+  const confirmPasswordInput = document.getElementById('confirm-password') as HTMLInputElement;
+  const agreementCheckbox = document.getElementById('agreement') as HTMLInputElement;
+  const registerBtn = document.getElementById('register-btn') as HTMLButtonElement;
+  const btnText = registerBtn?.querySelector('.btn-text') as HTMLElement;
+  const btnLoading = registerBtn?.querySelector('.btn-loading') as HTMLElement;
+  const formError = document.getElementById('form-error');
+  const errorText = document.getElementById('error-text');
+  
+  // 显示错误
+  function showError(message: string) {
+    if (formError) formError.style.display = 'flex';
+    if (errorText) errorText.textContent = message;
+  }
+  
+  // 隐藏错误
+  function hideError() {
+    if (formError) formError.style.display = 'none';
+  }
+  
+  // 设置加载状态
+  function setLoading(loading: boolean) {
+    if (registerBtn) registerBtn.disabled = loading;
+    if (btnText) btnText.style.display = loading ? 'none' : 'inline';
+    if (btnLoading) btnLoading.style.display = loading ? 'flex' : 'none';
+  }
+  
+  // 处理注册
+  async function handleRegister(e: Event) {
+    e.preventDefault();
+    hideError();
+    
+    const name = nameInput?.value;
+    const email = emailInput?.value;
+    const password = passwordInput?.value;
+    const confirmPassword = confirmPasswordInput?.value;
+    const agreement = agreementCheckbox?.checked;
+    
+    // 验证
+    if (!name || !email || !password || !confirmPassword) {
+      showError('请填写所有必填字段');
+      return;
+    }
+    
+    if (password !== confirmPassword) {
+      showError('两次输入的密码不一致');
+      return;
+    }
+    
+    if (password.length < 6) {
+      showError('密码长度至少为6位');
+      return;
+    }
+    
+    if (!agreement) {
+      showError('请同意服务条款和隐私政策');
+      return;
+    }
+    
+    setLoading(true);
+    
+    try {
+      const { data, error } = await supabase.auth.signUp({
+        email,
+        password,
+        options: {
+          data: {
+            name: name
+          }
+        }
+      });
+      
+      if (error) {
+        showError(error.message === 'User already registered' ? '该邮箱已注册' : error.message);
+        return;
+      }
+      
+      // 保存用户信息到本地
+      const userData = {
+        name: name,
+        email: email,
+        id: data.user?.id
+      };
+      localStorage.setItem('user-data', JSON.stringify(userData));
+      
+      // 注册成功
+      showToast('注册成功！', 'success');
+      
+      // 跳转到首页
+      setTimeout(() => {
+        window.location.href = '/';
+      }, 1000);
+    } catch (err) {
+      showError('注册失败，请稍后重试');
+    } finally {
+      setLoading(false);
+    }
+  }
+  
+  // 显示提示
+  function showToast(message: string, type: string = 'info') {
+    const container = document.getElementById('toast-container');
+    if (!container) return;
+    
+    const toast = document.createElement('div');
+    toast.className = `toast toast-${type}`;
+    toast.innerHTML = `
+      <div class="toast-content">
+        <span class="toast-icon">${type === 'success' ? '✓' : 'ℹ'}</span>
+        <span class="toast-message">${message}</span>
+      </div>
+    `;
+    
+    container.appendChild(toast);
+    
+    setTimeout(() => {
+      toast.remove();
+    }, 3000);
+  }
+  
+  // 事件监听
+  if (registerForm) {
+    registerForm.addEventListener('submit', handleRegister);
+  }
+</script>

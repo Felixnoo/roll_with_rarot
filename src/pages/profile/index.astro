@@ -1,0 +1,733 @@
+---
+/**
+ * 个人中心页面
+ * 塔罗牌学习平台 - 个人中心
+ * 
+ * @author Tarot Learning Platform
+ * @date 2024-01-01
+ */
+
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout title="个人中心">
+  <div class="profile-page">
+    <!-- 页面头部 -->
+    <header class="profile-header">
+      <div class="profile-header-container">
+        <div class="profile-avatar">
+          <div class="avatar-placeholder">✦</div>
+        </div>
+        <div class="profile-info">
+          <h1 class="profile-name" id="profile-name">塔罗学习者</h1>
+          <p class="profile-join-date">加入时间：2024年</p>
+        </div>
+        <button class="btn btn-secondary" id="edit-profile-btn">
+          <span>✏️</span>
+          <span>编辑资料</span>
+        </button>
+      </div>
+    </header>
+    
+    <!-- 学习统计 -->
+    <section class="profile-stats">
+      <div class="stats-container">
+        <h2 class="section-title">学习统计</h2>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">📚</div>
+            <div class="stat-number" id="stat-lessons">0</div>
+            <div class="stat-label">已完成课程</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">🃏</div>
+            <div class="stat-number" id="stat-cards">0</div>
+            <div class="stat-label">已学习卡牌</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">📝</div>
+            <div class="stat-number" id="stat-quizzes">0</div>
+            <div class="stat-label">测验次数</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">🔥</div>
+            <div class="stat-number" id="stat-streak">0</div>
+            <div class="stat-label">连续学习天数</div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- 学习进度 -->
+    <section class="profile-progress">
+      <div class="progress-container">
+        <h2 class="section-title">学习进度</h2>
+        <div class="progress-modules">
+          <div class="progress-module">
+            <div class="module-header">
+              <span class="module-name">模块 0：欢迎与基础</span>
+              <span class="module-progress">0/3</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 0%"></div>
+            </div>
+          </div>
+          <div class="progress-module">
+            <div class="module-header">
+              <span class="module-name">模块 1：大阿尔卡纳</span>
+              <span class="module-progress">0/5</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 0%"></div>
+            </div>
+          </div>
+          <div class="progress-module">
+            <div class="module-header">
+              <span class="module-name">模块 2：小阿尔卡纳 - 花色</span>
+              <span class="module-progress">0/5</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 0%"></div>
+            </div>
+          </div>
+          <div class="progress-module">
+            <div class="module-header">
+              <span class="module-name">模块 3：小阿尔卡纳 - 数字与宫廷牌</span>
+              <span class="module-progress">0/7</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 0%"></div>
+            </div>
+          </div>
+          <div class="progress-module">
+            <div class="module-header">
+              <span class="module-name">模块 4：组合与语境</span>
+              <span class="module-progress">0/4</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 0%"></div>
+            </div>
+          </div>
+          <div class="progress-module">
+            <div class="module-header">
+              <span class="module-name">模块 5：牌阵与解牌</span>
+              <span class="module-progress">0/5</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 0%"></div>
+            </div>
+          </div>
+          <div class="progress-module">
+            <div class="module-header">
+              <span class="module-name">模块 6：发展你的实践</span>
+              <span class="module-progress">0/4</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- 最近活动 -->
+    <section class="profile-activity">
+      <div class="activity-container">
+        <h2 class="section-title">最近活动</h2>
+        <div class="activity-list" id="activity-list">
+          <div class="activity-empty">
+            <div class="empty-state">
+              <div class="empty-state-icon">📊</div>
+              <h3 class="empty-state-title">暂无活动记录</h3>
+              <p class="empty-state-description">
+                开始学习课程、每日抽牌或进行测验，你的活动将在这里显示
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- 设置选项 -->
+    <section class="profile-settings">
+      <div class="settings-container">
+        <h2 class="section-title">设置</h2>
+        <div class="settings-list">
+          <a href="/settings/notifications" class="setting-item">
+            <div class="setting-icon">🔔</div>
+            <div class="setting-info">
+              <h3 class="setting-title">通知设置</h3>
+              <p class="setting-description">管理浏览器通知和提醒</p>
+            </div>
+            <div class="setting-arrow">→</div>
+          </a>
+          
+          <button class="setting-item" id="export-data-btn">
+            <div class="setting-icon">📤</div>
+            <div class="setting-info">
+              <h3 class="setting-title">导出数据</h3>
+              <p class="setting-description">导出你的学习记录和日记</p>
+            </div>
+            <div class="setting-arrow">→</div>
+          </button>
+          
+          <button class="setting-item" id="import-data-btn">
+            <div class="setting-icon">📥</div>
+            <div class="setting-info">
+              <h3 class="setting-title">导入数据</h3>
+              <p class="setting-description">从备份文件恢复数据</p>
+            </div>
+            <div class="setting-arrow">→</div>
+          </button>
+          
+          <button class="setting-item" id="clear-data-btn">
+            <div class="setting-icon">🗑️</div>
+            <div class="setting-info">
+              <h3 class="setting-title">清除数据</h3>
+              <p class="setting-description">清除所有本地数据</p>
+            </div>
+            <div class="setting-arrow">→</div>
+          </button>
+        </div>
+      </div>
+    </section>
+    
+    <!-- 编辑资料模态框 -->
+    <div class="modal-backdrop" id="edit-profile-modal" style="display: none;">
+      <div class="modal">
+        <div class="modal-header">
+          <h3 class="modal-title">编辑资料</h3>
+          <button class="modal-close" id="edit-modal-close">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label">昵称</label>
+            <input 
+              type="text" 
+              class="input" 
+              id="edit-name" 
+              placeholder="输入你的昵称..."
+            />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" id="edit-modal-cancel">取消</button>
+          <button class="btn btn-primary" id="edit-modal-save">保存</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  /* 页面样式 */
+  .profile-page {
+    min-height: 100vh;
+  }
+  
+  /* 页面头部 */
+  .profile-header {
+    background: var(--gradient-radial);
+    padding: var(--space-12) 0;
+  }
+  
+  .profile-header-container {
+    max-width: var(--container-xl);
+    margin: 0 auto;
+    padding: 0 var(--space-4);
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+  }
+  
+  .profile-avatar {
+    flex-shrink: 0;
+  }
+  
+  .avatar-placeholder {
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-tertiary);
+    border: 2px solid var(--accent-gold);
+    border-radius: var(--radius-full);
+    font-size: 32px;
+    color: var(--accent-gold);
+  }
+  
+  .profile-info {
+    flex: 1;
+  }
+  
+  .profile-name {
+    font-size: var(--text-3xl);
+    font-weight: var(--font-bold);
+    color: var(--accent-gold);
+    margin-bottom: var(--space-2);
+  }
+  
+  .profile-join-date {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+  }
+  
+  /* 学习统计 */
+  .profile-stats {
+    padding: var(--space-12) 0;
+  }
+  
+  .stats-container {
+    max-width: var(--container-xl);
+    margin: 0 auto;
+    padding: 0 var(--space-4);
+  }
+  
+  .section-title {
+    font-size: var(--text-2xl);
+    font-weight: var(--font-bold);
+    color: var(--accent-gold);
+    margin-bottom: var(--space-6);
+  }
+  
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-6);
+  }
+  
+  .stat-card {
+    background: var(--gradient-dark);
+    border: var(--border-thin);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+    text-align: center;
+    transition: all var(--transition-normal);
+  }
+  
+  .stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-mystical-lg);
+    border-color: rgba(212, 175, 55, 0.4);
+  }
+  
+  .stat-icon {
+    font-size: 32px;
+    margin-bottom: var(--space-4);
+  }
+  
+  .stat-number {
+    font-size: var(--text-3xl);
+    font-weight: var(--font-bold);
+    color: var(--accent-gold);
+    margin-bottom: var(--space-2);
+  }
+  
+  .stat-label {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+  }
+  
+  /* 学习进度 */
+  .profile-progress {
+    background: var(--bg-secondary);
+    padding: var(--space-12) 0;
+  }
+  
+  .progress-container {
+    max-width: var(--container-xl);
+    margin: 0 auto;
+    padding: 0 var(--space-4);
+  }
+  
+  .progress-modules {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+  
+  .progress-module {
+    background: var(--bg-tertiary);
+    border: var(--border-thin);
+    border-radius: var(--radius-lg);
+    padding: var(--space-4);
+  }
+  
+  .module-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-3);
+  }
+  
+  .module-name {
+    font-size: var(--text-base);
+    font-weight: var(--font-medium);
+    color: var(--text-primary);
+  }
+  
+  .module-progress {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+  }
+  
+  .progress-bar {
+    height: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+  }
+  
+  .progress-fill {
+    height: 100%;
+    background: var(--gradient-gold);
+    border-radius: var(--radius-full);
+    transition: width var(--transition-slow);
+  }
+  
+  /* 最近活动 */
+  .profile-activity {
+    padding: var(--space-12) 0;
+  }
+  
+  .activity-container {
+    max-width: var(--container-xl);
+    margin: 0 auto;
+    padding: 0 var(--space-4);
+  }
+  
+  .activity-empty {
+    padding: var(--space-12) 0;
+  }
+  
+  .empty-state {
+    text-align: center;
+  }
+  
+  .empty-state-icon {
+    font-size: 48px;
+    margin-bottom: var(--space-4);
+  }
+  
+  .empty-state-title {
+    font-size: var(--text-xl);
+    font-weight: var(--font-bold);
+    color: var(--text-primary);
+    margin-bottom: var(--space-2);
+  }
+  
+  .empty-state-description {
+    font-size: var(--text-base);
+    color: var(--text-secondary);
+    max-width: 500px;
+    margin: 0 auto;
+  }
+  
+  /* 设置选项 */
+  .profile-settings {
+    background: var(--bg-secondary);
+    padding: var(--space-12) 0;
+  }
+  
+  .settings-container {
+    max-width: var(--container-xl);
+    margin: 0 auto;
+    padding: 0 var(--space-4);
+  }
+  
+  .settings-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+  
+  .setting-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    padding: var(--space-4);
+    background: var(--bg-tertiary);
+    border: var(--border-thin);
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    text-decoration: none;
+    color: inherit;
+    width: 100%;
+    text-align: left;
+  }
+  
+  .setting-item:hover {
+    background: rgba(212, 175, 55, 0.1);
+    border-color: var(--accent-gold);
+  }
+  
+  .setting-icon {
+    font-size: 24px;
+    flex-shrink: 0;
+  }
+  
+  .setting-info {
+    flex: 1;
+  }
+  
+  .setting-title {
+    font-size: var(--text-base);
+    font-weight: var(--font-medium);
+    color: var(--text-primary);
+    margin-bottom: var(--space-1);
+  }
+  
+  .setting-description {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+  }
+  
+  .setting-arrow {
+    font-size: var(--text-lg);
+    color: var(--text-muted);
+    transition: color var(--transition-fast);
+  }
+  
+  .setting-item:hover .setting-arrow {
+    color: var(--accent-gold);
+  }
+  
+  /* 模态框 */
+  .form-group {
+    margin-bottom: var(--space-6);
+  }
+  
+  .form-label {
+    display: block;
+    margin-bottom: var(--space-2);
+    font-size: var(--text-sm);
+    font-weight: var(--font-medium);
+    color: var(--text-secondary);
+  }
+  
+  /* 响应式设计 */
+  @media (max-width: 768px) {
+    .profile-header-container {
+      flex-direction: column;
+      text-align: center;
+    }
+    
+    .profile-name {
+      font-size: var(--text-2xl);
+    }
+    
+    .stats-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>
+
+<script>
+  // DOM 元素
+  const editProfileBtn = document.getElementById('edit-profile-btn');
+  const editProfileModal = document.getElementById('edit-profile-modal');
+  const editModalClose = document.getElementById('edit-modal-close');
+  const editModalCancel = document.getElementById('edit-modal-cancel');
+  const editModalSave = document.getElementById('edit-modal-save');
+  const editNameInput = document.getElementById('edit-name') as HTMLInputElement;
+  const profileName = document.getElementById('profile-name');
+  const exportDataBtn = document.getElementById('export-data-btn');
+  const importDataBtn = document.getElementById('import-data-btn');
+  const clearDataBtn = document.getElementById('clear-data-btn');
+  
+  // 获取用户数据
+  function getUserData() {
+    return JSON.parse(localStorage.getItem('user-data') || '{}');
+  }
+  
+  // 保存用户数据
+  function saveUserData(data: any) {
+    localStorage.setItem('user-data', JSON.stringify(data));
+  }
+  
+  // 更新显示
+  function updateDisplay() {
+    const userData = getUserData();
+    
+    // 更新昵称
+    if (profileName && userData.name) {
+      profileName.textContent = userData.name;
+    }
+    
+    // 更新统计
+    const lessons = JSON.parse(localStorage.getItem('learning-progress') || '[]');
+    const quizzes = JSON.parse(localStorage.getItem('quiz-records') || '[]');
+    const dailyDraws = JSON.parse(localStorage.getItem('daily-draw-history') || '[]');
+    
+    const statLessons = document.getElementById('stat-lessons');
+    const statCards = document.getElementById('stat-cards');
+    const statQuizzes = document.getElementById('stat-quizzes');
+    const statStreak = document.getElementById('stat-streak');
+    
+    if (statLessons) statLessons.textContent = lessons.length.toString();
+    if (statCards) statCards.textContent = dailyDraws.length.toString();
+    if (statQuizzes) statQuizzes.textContent = quizzes.length.toString();
+    
+    // 计算连续学习天数
+    const streak = calculateStreak();
+    if (statStreak) statStreak.textContent = streak.toString();
+  }
+  
+  // 计算连续学习天数
+  function calculateStreak(): number {
+    const activities = [
+      ...JSON.parse(localStorage.getItem('daily-draw-history') || '[]'),
+      ...JSON.parse(localStorage.getItem('quiz-records') || '[]')
+    ];
+    
+    if (activities.length === 0) return 0;
+    
+    const today = new Date().toISOString().split('T')[0];
+    const uniqueDays = [...new Set(activities.map((a: any) => {
+      const date = new Date(a.timestamp || a.date);
+      return date.toISOString().split('T')[0];
+    }))].sort().reverse();
+    
+    let streak = 0;
+    let currentDate = new Date(today);
+    
+    for (const day of uniqueDays) {
+      if (day === currentDate.toISOString().split('T')[0]) {
+        streak++;
+        currentDate.setDate(currentDate.getDate() - 1);
+      } else {
+        break;
+      }
+    }
+    
+    return streak;
+  }
+  
+  // 打开编辑模态框
+  function openEditModal() {
+    const userData = getUserData();
+    if (editNameInput) {
+      editNameInput.value = userData.name || '';
+    }
+    if (editProfileModal) {
+      editProfileModal.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+    }
+  }
+  
+  // 关闭模态框
+  function closeModal() {
+    if (editProfileModal) {
+      editProfileModal.style.display = 'none';
+      document.body.style.overflow = '';
+    }
+  }
+  
+  // 保存资料
+  function saveProfile() {
+    const userData = getUserData();
+    userData.name = editNameInput?.value || '塔罗学习者';
+    saveUserData(userData);
+    closeModal();
+    updateDisplay();
+    showToast('资料已保存', 'success');
+  }
+  
+  // 导出数据
+  function exportData() {
+    const data = {
+      userData: getUserData(),
+      learningProgress: JSON.parse(localStorage.getItem('learning-progress') || '[]'),
+      dailyDraws: JSON.parse(localStorage.getItem('daily-draw-history') || '[]'),
+      journalEntries: JSON.parse(localStorage.getItem('journal-entries') || '[]'),
+      quizRecords: JSON.parse(localStorage.getItem('quiz-records') || '[]'),
+      exportDate: new Date().toISOString()
+    };
+    
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `tarot-backup-${new Date().toISOString().split('T')[0]}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    
+    showToast('数据已导出', 'success');
+  }
+  
+  // 导入数据
+  function importData() {
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.accept = '.json';
+    input.onchange = (e) => {
+      const file = (e.target as HTMLInputElement).files?.[0];
+      if (!file) return;
+      
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        try {
+          const data = JSON.parse(event.target?.result as string);
+          
+          if (data.userData) saveUserData(data.userData);
+          if (data.learningProgress) localStorage.setItem('learning-progress', JSON.stringify(data.learningProgress));
+          if (data.dailyDraws) localStorage.setItem('daily-draw-history', JSON.stringify(data.dailyDraws));
+          if (data.journalEntries) localStorage.setItem('journal-entries', JSON.stringify(data.journalEntries));
+          if (data.quizRecords) localStorage.setItem('quiz-records', JSON.stringify(data.quizRecords));
+          
+          updateDisplay();
+          showToast('数据已导入', 'success');
+        } catch (err) {
+          showToast('导入失败，文件格式错误', 'error');
+        }
+      };
+      reader.readAsText(file);
+    };
+    input.click();
+  }
+  
+  // 清除数据
+  function clearData() {
+    if (!confirm('确定要清除所有数据吗？此操作不可撤销。')) return;
+    if (!confirm('再次确认：这将删除你的所有学习记录、日记和统计数据。')) return;
+    
+    localStorage.clear();
+    updateDisplay();
+    showToast('数据已清除', 'success');
+  }
+  
+  // 显示提示
+  function showToast(message: string, type: string = 'info') {
+    const container = document.getElementById('toast-container');
+    if (!container) return;
+    
+    const toast = document.createElement('div');
+    toast.className = `toast toast-${type}`;
+    toast.innerHTML = `
+      <div class="toast-content">
+        <span class="toast-icon">${type === 'success' ? '✓' : 'ℹ'}</span>
+        <span class="toast-message">${message}</span>
+      </div>
+    `;
+    
+    container.appendChild(toast);
+    
+    setTimeout(() => {
+      toast.remove();
+    }, 3000);
+  }
+  
+  // 事件监听
+  if (editProfileBtn) editProfileBtn.addEventListener('click', openEditModal);
+  if (editModalClose) editModalClose.addEventListener('click', closeModal);
+  if (editModalCancel) editModalCancel.addEventListener('click', closeModal);
+  if (editModalSave) editModalSave.addEventListener('click', saveProfile);
+  if (exportDataBtn) exportDataBtn.addEventListener('click', exportData);
+  if (importDataBtn) importDataBtn.addEventListener('click', importData);
+  if (clearDataBtn) clearDataBtn.addEventListener('click', clearData);
+  
+  // 初始化
+  updateDisplay();
+</script>

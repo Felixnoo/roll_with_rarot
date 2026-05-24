@@ -1,0 +1,29 @@
+{
+  "name": "roll-with-rarot",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "塔罗牌学习平台",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/node": "^9.1.3",
+    "@supabase/supabase-js": "^2.106.1",
+    "astro": "^5.7.10"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Felixnoo/roll_with_rarot.git"
+  },
+  "keywords": ["tarot", "learning", "astro"],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Felixnoo/roll_with_rarot/issues"
+  },
+  "homepage": "https://github.com/Felixnoo/roll_with_rarot#readme"
+}

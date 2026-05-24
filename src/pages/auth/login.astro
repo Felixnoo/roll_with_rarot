@@ -1,0 +1,396 @@
+---
+/**
+ * 登录页面
+ * 塔罗牌学习平台 - 用户登录
+ * 
+ * @author Tarot Learning Platform
+ * @date 2024-01-01
+ */
+
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout title="登录">
+  <div class="auth-page">
+    <div class="auth-container">
+      <div class="auth-card">
+        <div class="auth-header">
+          <div class="auth-logo">
+            <span class="auth-logo-icon">✦</span>
+            <span class="auth-logo-text">塔罗学习</span>
+          </div>
+          <h1 class="auth-title">欢迎回来</h1>
+          <p class="auth-subtitle">登录你的账户继续学习</p>
+        </div>
+        
+        <form class="auth-form" id="login-form">
+          <div class="form-group">
+            <label class="form-label" for="email">邮箱</label>
+            <input 
+              type="email" 
+              class="input" 
+              id="email" 
+              placeholder="请输入邮箱地址..."
+              required
+            />
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label" for="password">密码</label>
+            <input 
+              type="password" 
+              class="input" 
+              id="password" 
+              placeholder="请输入密码..."
+              required
+            />
+          </div>
+          
+          <div class="form-options">
+            <label class="checkbox-wrapper">
+              <input type="checkbox" class="checkbox" id="remember" />
+              <span class="checkbox-label">记住我</span>
+            </label>
+            <a href="/auth/forgot-password" class="forgot-link">忘记密码？</a>
+          </div>
+          
+          <div class="form-error" id="form-error" style="display: none;">
+            <span class="error-icon">⚠️</span>
+            <span class="error-text" id="error-text"></span>
+          </div>
+          
+          <button type="submit" class="btn btn-primary btn-lg w-full" id="login-btn">
+            <span class="btn-text">登录</span>
+            <span class="btn-loading" style="display: none;">
+              <span class="spinner spinner-sm"></span>
+              登录中...
+            </span>
+          </button>
+        </form>
+        
+        <div class="auth-divider">
+          <span>或</span>
+        </div>
+        
+        <div class="auth-footer">
+          <p class="auth-footer-text">
+            还没有账户？
+            <a href="/auth/register" class="auth-link">立即注册</a>
+          </p>
+        </div>
+        
+        <div class="auth-skip">
+          <a href="/" class="skip-link">跳过登录，直接体验 →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  /* 页面样式 */
+  .auth-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--gradient-radial);
+    padding: var(--space-4);
+  }
+  
+  .auth-container {
+    width: 100%;
+    max-width: 420px;
+  }
+  
+  .auth-card {
+    background: var(--gradient-dark);
+    border: var(--border-thin);
+    border-radius: var(--radius-xl);
+    padding: var(--space-8);
+    box-shadow: var(--shadow-mystical-lg);
+  }
+  
+  /* 头部 */
+  .auth-header {
+    text-align: center;
+    margin-bottom: var(--space-8);
+  }
+  
+  .auth-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-6);
+  }
+  
+  .auth-logo-icon {
+    font-size: var(--text-2xl);
+    color: var(--accent-gold);
+    animation: glow 2s ease-in-out infinite;
+  }
+  
+  .auth-logo-text {
+    font-size: var(--text-xl);
+    font-weight: var(--font-bold);
+    color: var(--accent-gold);
+    font-family: var(--font-chinese), serif;
+  }
+  
+  .auth-title {
+    font-size: var(--text-2xl);
+    font-weight: var(--font-bold);
+    color: var(--text-primary);
+    margin-bottom: var(--space-2);
+  }
+  
+  .auth-subtitle {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+  }
+  
+  /* 表单 */
+  .auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+  
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+  
+  .form-label {
+    font-size: var(--text-sm);
+    font-weight: var(--font-medium);
+    color: var(--text-secondary);
+  }
+  
+  .form-options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  
+  .checkbox-wrapper {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    cursor: pointer;
+  }
+  
+  .checkbox {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--accent-gold);
+  }
+  
+  .checkbox-label {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+  }
+  
+  .forgot-link {
+    font-size: var(--text-sm);
+    color: var(--accent-gold);
+    text-decoration: none;
+  }
+  
+  .forgot-link:hover {
+    text-decoration: underline;
+  }
+  
+  /* 错误信息 */
+  .form-error {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-3);
+    background: rgba(139, 0, 0, 0.1);
+    border: 1px solid rgba(139, 0, 0, 0.3);
+    border-radius: var(--radius-md);
+  }
+  
+  .error-icon {
+    font-size: var(--text-base);
+  }
+  
+  .error-text {
+    font-size: var(--text-sm);
+    color: #f87171;
+  }
+  
+  /* 按钮 */
+  .btn-loading {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  
+  /* 分割线 */
+  .auth-divider {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    margin: var(--space-6) 0;
+  }
+  
+  .auth-divider::before,
+  .auth-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(212, 175, 55, 0.2);
+  }
+  
+  .auth-divider span {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+  }
+  
+  /* 底部 */
+  .auth-footer {
+    text-align: center;
+  }
+  
+  .auth-footer-text {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+  }
+  
+  .auth-link {
+    color: var(--accent-gold);
+    text-decoration: none;
+    font-weight: var(--font-medium);
+  }
+  
+  .auth-link:hover {
+    text-decoration: underline;
+  }
+  
+  .auth-skip {
+    text-align: center;
+    margin-top: var(--space-6);
+    padding-top: var(--space-4);
+    border-top: 1px solid rgba(212, 175, 55, 0.1);
+  }
+  
+  .skip-link {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+  }
+  
+  .skip-link:hover {
+    color: var(--accent-gold);
+  }
+  
+  /* 响应式设计 */
+  @media (max-width: 480px) {
+    .auth-card {
+      padding: var(--space-6);
+    }
+  }
+</style>
+
+<script>
+  import { supabase } from '../../lib/supabase';
+  
+  // DOM 元素
+  const loginForm = document.getElementById('login-form') as HTMLFormElement;
+  const emailInput = document.getElementById('email') as HTMLInputElement;
+  const passwordInput = document.getElementById('password') as HTMLInputElement;
+  const loginBtn = document.getElementById('login-btn') as HTMLButtonElement;
+  const btnText = loginBtn?.querySelector('.btn-text') as HTMLElement;
+  const btnLoading = loginBtn?.querySelector('.btn-loading') as HTMLElement;
+  const formError = document.getElementById('form-error');
+  const errorText = document.getElementById('error-text');
+  
+  // 显示错误
+  function showError(message: string) {
+    if (formError) formError.style.display = 'flex';
+    if (errorText) errorText.textContent = message;
+  }
+  
+  // 隐藏错误
+  function hideError() {
+    if (formError) formError.style.display = 'none';
+  }
+  
+  // 设置加载状态
+  function setLoading(loading: boolean) {
+    if (loginBtn) loginBtn.disabled = loading;
+    if (btnText) btnText.style.display = loading ? 'none' : 'inline';
+    if (btnLoading) btnLoading.style.display = loading ? 'flex' : 'none';
+  }
+  
+  // 处理登录
+  async function handleLogin(e: Event) {
+    e.preventDefault();
+    hideError();
+    
+    const email = emailInput?.value;
+    const password = passwordInput?.value;
+    
+    if (!email || !password) {
+      showError('请填写邮箱和密码');
+      return;
+    }
+    
+    setLoading(true);
+    
+    try {
+      const { data, error } = await supabase.auth.signInWithPassword({
+        email,
+        password
+      });
+      
+      if (error) {
+        showError(error.message === 'Invalid login credentials' ? '邮箱或密码错误' : error.message);
+        return;
+      }
+      
+      // 登录成功
+      showToast('登录成功！', 'success');
+      
+      // 跳转到首页
+      setTimeout(() => {
+        window.location.href = '/';
+      }, 1000);
+    } catch (err) {
+      showError('登录失败，请稍后重试');
+    } finally {
+      setLoading(false);
+    }
+  }
+  
+  // 显示提示
+  function showToast(message: string, type: string = 'info') {
+    const container = document.getElementById('toast-container');
+    if (!container) return;
+    
+    const toast = document.createElement('div');
+    toast.className = `toast toast-${type}`;
+    toast.innerHTML = `
+      <div class="toast-content">
+        <span class="toast-icon">${type === 'success' ? '✓' : 'ℹ'}</span>
+        <span class="toast-message">${message}</span>
+      </div>
+    `;
+    
+    container.appendChild(toast);
+    
+    setTimeout(() => {
+      toast.remove();
+    }, 3000);
+  }
+  
+  // 事件监听
+  if (loginForm) {
+    loginForm.addEventListener('submit', handleLogin);
+  }
+</script>
