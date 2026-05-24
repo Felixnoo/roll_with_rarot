@@ -414,7 +414,7 @@ import Layout from '../layouts/Layout.astro';
     height: 300px;
     cursor: pointer;
     transform-style: preserve-3d;
-    transition: transform 0.6s ease-in-out;
+    transition: transform 0.6s ease-in-out, opacity 0.3s ease-in-out;
   }
   
   .hero-card-front,
@@ -988,35 +988,45 @@ import Layout from '../layouts/Layout.astro';
     if (isAnimating) return;
     isAnimating = true;
     
-    // 重新随机选择3张牌
-    currentCards = getRandomCards();
-    selectedCard = currentCards[1]; // 选中中间的牌
-    
-    // 更新背面图片
-    const backs = document.querySelectorAll('.hero-card-back');
-    backs.forEach((back, index) => {
-      back.innerHTML = `<img src="${currentCards[index].image}" alt="${currentCards[index].name}" />`;
-    });
-    
-    // 依次翻牌
     const cards = document.querySelectorAll('.hero-card');
-    cards.forEach((cardEl, index) => {
-      setTimeout(() => {
-        cardEl.classList.add('flipped');
-      }, index * 150);
+    
+    // 先淡出所有卡牌
+    cards.forEach((cardEl) => {
+      cardEl.style.opacity = '0';
     });
     
-    // 最后选中中间的牌，两边变透明
+    // 等待淡出完成后更新牌面并翻牌
     setTimeout(() => {
-      cards.forEach((cardEl, index) => {
-        if (index === 1) {
-          cardEl.classList.add('selected');
-        } else {
-          cardEl.classList.add('dimmed');
-        }
+      // 重新随机选择3张牌
+      currentCards = getRandomCards();
+      selectedCard = currentCards[1]; // 选中中间的牌
+      
+      // 更新背面图片
+      const backs = document.querySelectorAll('.hero-card-back');
+      backs.forEach((back, index) => {
+        back.innerHTML = `<img src="${currentCards[index].image}" alt="${currentCards[index].name}" />`;
       });
-      isAnimating = false;
-    }, 600);
+      
+      // 淡入并依次翻牌
+      cards.forEach((cardEl, index) => {
+        setTimeout(() => {
+          cardEl.style.opacity = '';
+          cardEl.classList.add('flipped');
+        }, index * 150);
+      });
+      
+      // 最后选中中间的牌，两边变透明
+      setTimeout(() => {
+        cards.forEach((cardEl, index) => {
+          if (index === 1) {
+            cardEl.classList.add('selected');
+          } else {
+            cardEl.classList.add('dimmed');
+          }
+        });
+        isAnimating = false;
+      }, 600);
+    }, 300);
   }
   
   // 重置卡牌
@@ -1026,23 +1036,13 @@ import Layout from '../layouts/Layout.astro';
     
     const cards = document.querySelectorAll('.hero-card');
     
-    // 先移除选中和透明效果
+    // 直接重置状态，无动画
     cards.forEach(card => {
-      card.classList.remove('selected', 'dimmed');
+      card.classList.remove('selected', 'dimmed', 'flipped');
+      card.style.opacity = '';
     });
     
-    // 延迟后翻回正面
-    setTimeout(() => {
-      cards.forEach((cardEl, index) => {
-        setTimeout(() => {
-          cardEl.classList.remove('flipped');
-        }, index * 100);
-      });
-      
-      setTimeout(() => {
-        isAnimating = false;
-      }, 400);
-    }, 200);
+    isAnimating = false;
   }
   
   // 点击跳转

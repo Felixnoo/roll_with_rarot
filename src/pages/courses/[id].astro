@@ -9,6 +9,13 @@
 
 import Layout from '../../layouts/Layout.astro';
 import { getLessonById, getNextLesson, getPrevLesson, getModuleById } from '../../data/courses';
+import { Marked } from 'marked';
+
+// 创建marked实例
+const marked = new Marked({
+  breaks: true,
+  gfm: true
+});
 
 // 获取课程ID
 const { id } = Astro.params;
@@ -20,6 +27,9 @@ const lesson = getLessonById(id || '');
 if (!lesson) {
   return Astro.redirect('/404');
 }
+
+// 渲染Markdown内容
+const renderedContent = marked.parse(lesson.content);
 
 // 获取模块信息
 const module = getModuleById(lesson.moduleId);
@@ -113,7 +123,7 @@ const nextLesson = getNextLesson(lesson.id);
           <!-- 课程内容 -->
           <div class="lesson-content-body">
             <h2 class="section-title">课程内容</h2>
-            <div class="content-text" set:html={lesson.content.replace(/\n/g, '<br />')} />
+            <div class="content-text" set:html={renderedContent} />
           </div>
           
           <!-- 课程导航 -->
@@ -505,6 +515,64 @@ const nextLesson = getNextLesson(lesson.id);
   .content-text strong {
     color: var(--text-primary);
     font-weight: var(--font-semibold);
+  }
+  
+  .content-text em {
+    font-style: italic;
+    color: var(--accent-gold);
+  }
+  
+  .content-text blockquote {
+    border-left: 3px solid var(--accent-gold);
+    padding-left: var(--space-4);
+    margin: var(--space-4) 0;
+    font-style: italic;
+    color: var(--text-secondary);
+    background: rgba(212, 175, 55, 0.05);
+    padding: var(--space-4);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  }
+  
+  .content-text code {
+    background: rgba(212, 175, 55, 0.1);
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-sm);
+    font-size: 0.9em;
+    color: var(--accent-gold);
+    font-family: 'Fira Code', 'Consolas', monospace;
+  }
+  
+  .content-text pre {
+    background: var(--bg-tertiary);
+    padding: var(--space-4);
+    border-radius: var(--radius-md);
+    overflow-x: auto;
+    margin-bottom: var(--space-4);
+    border: var(--border-thin);
+  }
+  
+  .content-text pre code {
+    background: none;
+    padding: 0;
+    color: var(--text-primary);
+  }
+  
+  .content-text a {
+    color: var(--accent-gold);
+    text-decoration: underline;
+    text-decoration-color: rgba(212, 175, 55, 0.3);
+    transition: text-decoration-color var(--transition-fast);
+  }
+  
+  .content-text a:hover {
+    text-decoration-color: var(--accent-gold);
+  }
+  
+  .content-text hr {
+    border: none;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--accent-gold), transparent);
+    margin: var(--space-8) 0;
   }
   
   /* 课程导航 */
