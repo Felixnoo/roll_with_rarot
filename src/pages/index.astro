@@ -59,24 +59,24 @@ import Layout from '../layouts/Layout.astro';
       </div>
       
       <div class="hero-visual">
-        <div class="hero-card-stack">
-          <div class="hero-card hero-card-1">
-            <div class="hero-card-inner">
+        <div class="hero-card-stack" id="hero-card-stack">
+          <div class="hero-card hero-card-1" id="hero-card-1">
+            <div class="hero-card-front">
               <div class="hero-card-symbol">✦</div>
-              <div class="hero-card-name">愚者</div>
             </div>
+            <div class="hero-card-back"></div>
           </div>
-          <div class="hero-card hero-card-2">
-            <div class="hero-card-inner">
+          <div class="hero-card hero-card-2" id="hero-card-2">
+            <div class="hero-card-front">
               <div class="hero-card-symbol">☽</div>
-              <div class="hero-card-name">女祭司</div>
             </div>
+            <div class="hero-card-back"></div>
           </div>
-          <div class="hero-card hero-card-3">
-            <div class="hero-card-inner">
+          <div class="hero-card hero-card-3" id="hero-card-3">
+            <div class="hero-card-front">
               <div class="hero-card-symbol">☉</div>
-              <div class="hero-card-name">太阳</div>
             </div>
+            <div class="hero-card-back"></div>
           </div>
         </div>
       </div>
@@ -405,43 +405,68 @@ import Layout from '../layouts/Layout.astro';
     position: relative;
     width: 300px;
     height: 400px;
+    perspective: 1000px;
   }
   
   .hero-card {
     position: absolute;
     width: 200px;
     height: 300px;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    transition: transform 0.6s ease-in-out;
+  }
+  
+  .hero-card-front,
+  .hero-card-back {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: var(--radius-lg);
     background: var(--gradient-dark);
     border: var(--border-thin);
-    border-radius: var(--radius-lg);
     box-shadow: var(--shadow-mystical-lg);
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: all var(--transition-slow);
   }
   
-  .hero-card-inner {
-    text-align: center;
+  .hero-card-back {
+    transform: rotateY(180deg);
+    overflow: hidden;
   }
   
-  .hero-card-symbol {
-    font-size: 48px;
-    color: var(--accent-gold);
-    margin-bottom: var(--space-2);
-    animation: glow 2s ease-in-out infinite;
+  .hero-card-back img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
   
-  .hero-card-name {
-    font-size: var(--text-sm);
-    color: var(--text-secondary);
-    font-weight: var(--font-medium);
+  .hero-card.flipped {
+    transform: rotateY(180deg);
+  }
+  
+  .hero-card.selected {
+    transform: rotateY(180deg) scale(1.1);
+    z-index: 10 !important;
+  }
+  
+  .hero-card.selected .hero-card-back {
+    box-shadow: var(--shadow-gold-glow-lg);
+  }
+  
+  .hero-card.dimmed {
+    opacity: 0.4;
   }
   
   .hero-card-1 {
     top: 0;
     left: 50%;
-    transform: translateX(-50%) rotate(-5deg);
+    margin-left: -100px;
+    transform: rotate(-5deg);
     z-index: 3;
   }
   
@@ -461,18 +486,12 @@ import Layout from '../layouts/Layout.astro';
     opacity: 0.6;
   }
   
-  .hero-card-stack:hover .hero-card-1 {
-    transform: translateX(-50%) rotate(0deg) translateY(-10px);
-  }
-  
-  .hero-card-stack:hover .hero-card-2 {
-    transform: rotate(-10deg) translateX(-20px);
-    opacity: 0.9;
-  }
-  
-  .hero-card-stack:hover .hero-card-3 {
-    transform: rotate(10deg) translateX(20px);
-    opacity: 0.7;
+  .hero-card-1 .hero-card-symbol,
+  .hero-card-2 .hero-card-symbol,
+  .hero-card-3 .hero-card-symbol {
+    font-size: 48px;
+    color: var(--accent-gold);
+    animation: glow 2s ease-in-out infinite;
   }
   
 
@@ -857,6 +876,16 @@ import Layout from '../layouts/Layout.astro';
       height: 225px;
     }
     
+    .hero-card-1 {
+      margin-left: -75px;
+    }
+    
+    .hero-card-1 .hero-card-symbol,
+    .hero-card-2 .hero-card-symbol,
+    .hero-card-3 .hero-card-symbol {
+      font-size: 36px;
+    }
+    
     .features {
       padding: var(--space-12) 0;
     }
@@ -904,3 +933,155 @@ import Layout from '../layouts/Layout.astro';
     }
   }
 </style>
+
+<script is:inline>
+  // 大阿尔卡纳牌数据
+  const majorArcana = [
+    { id: 'major_0', name: '愚者', image: '/assets/images/tarot_cards/major_0.jpg' },
+    { id: 'major_1', name: '魔术师', image: '/assets/images/tarot_cards/major_1.jpg' },
+    { id: 'major_2', name: '女祭司', image: '/assets/images/tarot_cards/major_2.jpg' },
+    { id: 'major_3', name: '女皇', image: '/assets/images/tarot_cards/major_3.jpg' },
+    { id: 'major_4', name: '皇帝', image: '/assets/images/tarot_cards/major_4.jpg' },
+    { id: 'major_5', name: '教皇', image: '/assets/images/tarot_cards/major_5.jpg' },
+    { id: 'major_6', name: '恋人', image: '/assets/images/tarot_cards/major_6.jpg' },
+    { id: 'major_7', name: '战车', image: '/assets/images/tarot_cards/major_7.jpg' },
+    { id: 'major_8', name: '力量', image: '/assets/images/tarot_cards/major_8.jpg' },
+    { id: 'major_9', name: '隐士', image: '/assets/images/tarot_cards/major_9.jpg' },
+    { id: 'major_10', name: '命运之轮', image: '/assets/images/tarot_cards/major_10.jpg' },
+    { id: 'major_11', name: '正义', image: '/assets/images/tarot_cards/major_11.jpg' },
+    { id: 'major_12', name: '倒吊人', image: '/assets/images/tarot_cards/major_12.jpg' },
+    { id: 'major_13', name: '死神', image: '/assets/images/tarot_cards/major_13.jpg' },
+    { id: 'major_14', name: '节制', image: '/assets/images/tarot_cards/major_14.jpg' },
+    { id: 'major_15', name: '恶魔', image: '/assets/images/tarot_cards/major_15.jpg' },
+    { id: 'major_16', name: '塔', image: '/assets/images/tarot_cards/major_16.jpg' },
+    { id: 'major_17', name: '星星', image: '/assets/images/tarot_cards/major_17.jpg' },
+    { id: 'major_18', name: '月亮', image: '/assets/images/tarot_cards/major_18.jpg' },
+    { id: 'major_19', name: '太阳', image: '/assets/images/tarot_cards/major_19.jpg' },
+    { id: 'major_20', name: '审判', image: '/assets/images/tarot_cards/major_20.jpg' },
+    { id: 'major_21', name: '世界', image: '/assets/images/tarot_cards/major_21.jpg' }
+  ];
+  
+  let isAnimating = false;
+  let selectedCard = null;
+  let currentCards = [];
+  
+  // 随机选择3张不同的牌
+  function getRandomCards() {
+    const shuffled = [...majorArcana].sort(() => Math.random() - 0.5);
+    return shuffled.slice(0, 3);
+  }
+  
+  // 初始化卡牌背面图片
+  function initCards() {
+    currentCards = getRandomCards();
+    selectedCard = currentCards[1]; // 默认选中中间的牌
+    
+    // 设置每张卡牌背面为不同的随机牌
+    const backs = document.querySelectorAll('.hero-card-back');
+    backs.forEach((back, index) => {
+      back.innerHTML = `<img src="${currentCards[index].image}" alt="${currentCards[index].name}" />`;
+    });
+  }
+  
+  // 翻牌动画
+  function flipCards() {
+    if (isAnimating) return;
+    isAnimating = true;
+    
+    // 重新随机选择3张牌
+    currentCards = getRandomCards();
+    selectedCard = currentCards[1]; // 选中中间的牌
+    
+    // 更新背面图片
+    const backs = document.querySelectorAll('.hero-card-back');
+    backs.forEach((back, index) => {
+      back.innerHTML = `<img src="${currentCards[index].image}" alt="${currentCards[index].name}" />`;
+    });
+    
+    // 依次翻牌
+    const cards = document.querySelectorAll('.hero-card');
+    cards.forEach((cardEl, index) => {
+      setTimeout(() => {
+        cardEl.classList.add('flipped');
+      }, index * 150);
+    });
+    
+    // 最后选中中间的牌，两边变透明
+    setTimeout(() => {
+      cards.forEach((cardEl, index) => {
+        if (index === 1) {
+          cardEl.classList.add('selected');
+        } else {
+          cardEl.classList.add('dimmed');
+        }
+      });
+      isAnimating = false;
+    }, 600);
+  }
+  
+  // 重置卡牌
+  function resetCards() {
+    if (isAnimating) return;
+    isAnimating = true;
+    
+    const cards = document.querySelectorAll('.hero-card');
+    
+    // 先移除选中和透明效果
+    cards.forEach(card => {
+      card.classList.remove('selected', 'dimmed');
+    });
+    
+    // 延迟后翻回正面
+    setTimeout(() => {
+      cards.forEach((cardEl, index) => {
+        setTimeout(() => {
+          cardEl.classList.remove('flipped');
+        }, index * 100);
+      });
+      
+      setTimeout(() => {
+        isAnimating = false;
+      }, 400);
+    }, 200);
+  }
+  
+  // 点击跳转
+  function handleCardClick() {
+    if (selectedCard && !isAnimating) {
+      window.location.href = `/cards/${selectedCard.id}`;
+    }
+  }
+  
+  // 点击特定卡牌
+  function handleSpecificCardClick(index) {
+    if (!isAnimating && currentCards[index]) {
+      window.location.href = `/cards/${currentCards[index].id}`;
+    }
+  }
+  
+  // 初始化
+  document.addEventListener('DOMContentLoaded', () => {
+    initCards();
+    
+    const stack = document.getElementById('hero-card-stack');
+    const cards = document.querySelectorAll('.hero-card');
+    
+    if (stack) {
+      // 鼠标悬停触发翻牌
+      stack.addEventListener('mouseenter', flipCards);
+      
+      // 鼠标离开重置
+      stack.addEventListener('mouseleave', () => {
+        setTimeout(resetCards, 300);
+      });
+    }
+    
+    // 每张卡牌点击跳转到对应牌
+    cards.forEach((card, index) => {
+      card.addEventListener('click', (e) => {
+        e.stopPropagation();
+        handleSpecificCardClick(index);
+      });
+    });
+  });
+</script>
